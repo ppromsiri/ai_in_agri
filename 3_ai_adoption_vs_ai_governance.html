@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมดุลแห่งความสำเร็จ: AI Adoption vs. AI Governance</title>
+    
+    <!-- Google Fonts: Prompt (ภาษาไทย) และ Inter (ตัวเลขและคำศัพท์เทคนิค) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        num: ['Inter', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        adoption: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        governance: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+            color: #0f172a;
+        }
+
+        /* ตกแต่ง Range Slider สำหรับ AI Adoption (สีน้ำเงิน/คราม) */
+        input[type="range"].slider-adoption {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        input[type="range"].slider-adoption::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        input[type="range"].slider-adoption::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.6);
+        }
+        input[type="range"].slider-adoption::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+        }
+
+        /* ตกแต่ง Range Slider สำหรับ AI Governance (สีม่วง) */
+        input[type="range"].slider-governance {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        input[type="range"].slider-governance::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #7c3aed;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        input[type="range"].slider-governance::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.6);
+        }
+        input[type="range"].slider-governance::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #7c3aed;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+            cursor: pointer;
+        }
+
+        /* แอนิเมชันสั่นเตือนเบาๆ ที่แกนกลาง (Fulcrum) เมื่อตราชั่งเอียงเกินขีดจำกัด */
+        @keyframes fulcrumShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-2px, 0); }
+            40% { transform: translate(2px, 0); }
+            60% { transform: translate(-1.5px, 0); }
+            80% { transform: translate(1.5px, 0); }
+        }
+        .fulcrum-warning-shake {
+            animation: fulcrumShake 0.45s ease-in-out infinite;
+        }
+
+        /* แอนิเมชันชีพจรนุ่มนวลสำหรับจุดสถานะ */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            70% { transform: scale(1.35); opacity: 0; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+        .status-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* ลวดลายจุดพื้นหลังบางๆ ในพื้นที่ตราชั่ง */
+        .scale-canvas-bg {
+            background-color: #ffffff;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ==================== 1. ส่วนหัว (HEADER) ==================== -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Executive Framework • กลยุทธ์การบริหารจัดการ AI ในองค์กร</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                        สมดุลแห่งความสำเร็จ: <span class="text-blue-600">AI Adoption</span> <span class="text-slate-400 font-normal">vs.</span> <span class="text-purple-600">AI Governance</span>
+                    </h1>
+                </div>
+                
+                <!-- คำเปรียบเทียบคันเร่ง vs เบรกและพวงมาลัย -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 bg-blue-50/90 border border-blue-200/80 text-blue-900 px-3.5 py-2 rounded-xl">
+                        <span class="text-base">🚀</span>
+                        <div>
+                            <span class="font-semibold">AI Adoption</span>
+                            <span class="text-blue-700 block sm:inline sm:ml-1">= คันเร่งสร้างนวัตกรรม</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-purple-50/90 border border-purple-200/80 text-purple-900 px-3.5 py-2 rounded-xl">
+                        <span class="text-base">🛡️</span>
+                        <div>
+                            <span class="font-semibold">AI Governance</span>
+                            <span class="text-purple-700 block sm:inline sm:ml-1">= พวงมาลัยและเบรก</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">
+                การขับเคลื่อนองค์กรด้วยปัญญาประดิษฐ์ (AI) จำเป็นต้องอาศัยทั้ง <strong>“คันเร่ง” (Adoption)</strong> เพื่อสร้างความได้เปรียบทางธุรกิจ และ <strong>“เบรกและพวงมาลัย” (Governance)</strong> เพื่อควบคุมทิศทางและความปลอดภัย หากน้ำหนักเอนเอียงไปทางใดทางหนึ่ง จะเกิดภาวะไม่เสถียรและนำพาธุรกิจไปสู่ความเสี่ยง
+            </p>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
+
+        <!-- โซนหลัก: ตราชั่ง Interactive (ซ้าย) + แผงวิเคราะห์ความเสี่ยง (ขวา) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- ==================== 2. โซนจำลองตราชั่งแบบ INTERACTIVE (7 คอลัมน์) ==================== -->
+            <section aria-label="แบบจำลองตราชั่งแห่งความสมดุล" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                
+                <!-- แถบสถานะด้านบนของตราชั่ง -->
+                <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="font-semibold text-slate-800 text-sm sm:text-base">⚖️ แบบจำลองตราชั่งแห่งความสมดุล</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm">
+                        <span id="tilt-indicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors">
+                            <span id="tilt-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span id="tilt-text">สมดุลสมบูรณ์ (0.0°)</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- พื้นที่วาด SVG ตราชั่ง -->
+                <div class="relative scale-canvas-bg px-3 pt-4 pb-2 border-b border-slate-100 select-none">
+                    <!-- ป้ายกำกับหัวมุมซ้าย-ขวา -->
+                    <div class="flex justify-between items-start px-2 sm:px-5 mb-1">
+                        <div class="text-left">
+                            <span class="inline-block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">
+                                ฝั่งซ้าย • การเร่งเครื่อง
+                            </span>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">AI Adoption</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-purple-600 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-100">
+                                ฝั่งขวา • การกำกับดูแล
+                            </span>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">AI Governance</p>
+                        </div>
+                    </div>
+
+                    <!-- SVG ตราชั่งความละเอียดสูง -->
+                    <svg id="balance-scale-svg" viewBox="0 0 800 410" class="w-full h-auto max-h-[390px] overflow-visible" role="img" aria-label="ภาพกราฟิกตราชั่งเปรียบเทียบระหว่าง AI Adoption และ AI Governance">
+                        <defs>
+                            <!-- Gradient ฐานและเสาโลหะ -->
+                            <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#334155" />
+                                <stop offset="45%" stop-color="#64748b" />
+                                <stop offset="100%" stop-color="#1e293b" />
+                            </linearGradient>
+                            <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#475569" />
+                                <stop offset="100%" stop-color="#0f172a" />
+                            </linearGradient>
+                            <!-- Gradient คานตราชั่ง -->
+                            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1e293b" />
+                                <stop offset="50%" stop-color="#334155" />
+                                <stop offset="100%" stop-color="#0f172a" />
+                            </linearGradient>
+                            <!-- Gradient ก้อนน้ำหนัก Adoption (สีน้ำเงิน/คราม) -->
+                            <linearGradient id="adoptionWeightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#1d4ed8" />
+                            </linearGradient>
+                            <!-- Gradient ก้อนน้ำหนัก Governance (สีม่วง/ครามเข้ม) -->
+                            <linearGradient id="governanceWeightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#5b21b6" />
+                            </linearGradient>
+                            <!-- เงาตกกระทบ -->
+                            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12" />
+                            </filter>
+                        </defs>
+
+                        <!-- เส้นระดับอ้างอิงแนวนอน (Equilibrium Horizon Line) -->
+                        <line x1="80" y1="155" x2="720" y2="155" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6" />
+                        <text x="400" y="54" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="500">แนวระดับสมดุล (EQUILIBRIUM)</text>
+
+                        <!-- มาตรวัดองศาด้านบน (Protractor Arc) -->
+                        <path d="M 335 110 A 80 80 0 0 1 465 110" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+                        <line x1="400" y1="72" x2="400" y2="85" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+                        <line x1="350" y1="90" x2="357" y2="99" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+                        <line x1="450" y1="90" x2="443" y2="99" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+
+                        <!-- ฐานและเสากลาง (Static Base & Pillar) -->
+                        <g filter="url(#softShadow)">
+                            <!-- เงาพื้น -->
+                            <ellipse cx="400" cy="392" rx="145" ry="9" fill="#0f172a" opacity="0.12" />
+                            <!-- ฐานชั้นล่าง -->
+                            <rect x="275" y="372" width="250" height="18" rx="9" fill="url(#baseGrad)" />
+                            <!-- ฐานชั้นบน -->
+                            <rect x="315" y="356" width="170" height="18" rx="7" fill="#334155" />
+                            <rect x="317" y="357" width="166" height="4" rx="2" fill="#64748b" opacity="0.5" />
+                            <!-- เสาหลักแนวตั้ง -->
+                            <path d="M 387 356 L 392 155 L 408 155 L 413 356 Z" fill="url(#pillarGrad)" />
+                            <!-- ลวดลายเส้นแนวตั้งบนเสา -->
+                            <line x1="400" y1="185" x2="400" y2="345" stroke="#94a3b8" stroke-width="1.5" opacity="0.35" />
+                        </g>
+
+                        <!-- กลุ่มคานตราชั่งและถาดทั้ง 2 ข้าง (หมุนตามความต่างของน้ำหนัก) -->
+                        <g id="scale-beam-group">
+                            <!-- เข็มชี้ระดับด้านบน (หมุนตามคาน) -->
+                            <polygon points="400,82 395,112 405,112" fill="#475569" />
+
+                            <!-- คานตราชั่งหลัก (Beam) ยาวจาก x=165 ถึง x=635 -->
+                            <g filter="url(#softShadow)">
+                                <path d="M 165 151 L 385 144 L 415 144 L 635 151 L 635 159 L 415 166 L 385 166 L 165 159 Z" fill="url(#beamGrad)" />
+                                <!-- เส้นไฮไลต์บนคาน -->
+                                <line x1="180" y1="152" x2="620" y2="152" stroke="#94a3b8" stroke-width="1.2" opacity="0.45" />
+                                <!-- จุดยึดปลายคานซ้าย (165, 155) -->
+                                <circle cx="165" cy="155" r="10" fill="#1e293b" stroke="#2563eb" stroke-width="3" />
+                                <circle cx="165" cy="155" r="3.5" fill="#ffffff" />
+                                <!-- จุดยึดปลายคานขวา (635, 155) -->
+                                <circle cx="635" cy="155" r="10" fill="#1e293b" stroke="#7c3aed" stroke-width="3" />
+                                <circle cx="635" cy="155" r="3.5" fill="#ffffff" />
+                            </g>
+
+                            <!-- ==================== ถาดฝั่งซ้าย: AI ADOPTION (Counter-rotated ให้ตั้งตรงเสมอ) ==================== -->
+                            <g id="left-pan-group">
+                                <!-- สายสลิง/ก้านแขวนซ้าย-ขวา -->
+                                <line x1="165" y1="163" x2="96" y2="276" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" />
+                                <line x1="165" y1="163" x2="234" y2="276" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" />
+                                <line x1="165" y1="163" x2="165" y2="276" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                                <!-- พื้นที่วางก้อนน้ำหนักแบบไดนามิก (สร้างผ่าน JS) -->
+                                <g id="left-weights-container"></g>
+
+                                <!-- ป้ายตัวเลขเปอร์เซ็นต์ลอยเหนือถาด -->
+                                <g transform="translate(165, 314)">
+                                    <rect x="-36" y="-12" width="72" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+                                    <text id="left-pan-label" x="0" y="4" text-anchor="middle" fill="#1d4ed8" font-family="Inter, Prompt, sans-serif" font-size="13" font-weight="700">80%</text>
+                                </g>
+
+                                <!-- ตัวถาดตราชั่งฝั่งซ้าย -->
+                                <g filter="url(#softShadow)">
+                                    <path d="M 86 276 L 244 276 L 232 290 C 228 294 222 295 215 295 L 115 295 C 108 295 102 294 98 290 Z" fill="#1e3a8a" />
+                                    <rect x="84" y="273" width="162" height="6" rx="3" fill="#2563eb" />
+                                </g>
+                            </g>
+
+                            <!-- ==================== ถาดฝั่งขวา: AI GOVERNANCE (Counter-rotated ให้ตั้งตรงเสมอ) ==================== -->
+                            <g id="right-pan-group">
+                                <!-- สายสลิง/ก้านแขวนซ้าย-ขวา -->
+                                <line x1="635" y1="163" x2="566" y2="276" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" />
+                                <line x1="635" y1="163" x2="704" y2="276" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" />
+                                <line x1="635" y1="163" x2="635" y2="276" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                                <!-- พื้นที่วางก้อนน้ำหนักแบบไดนามิก (สร้างผ่าน JS) -->
+                                <g id="right-weights-container"></g>
+
+                                <!-- ป้ายตัวเลขเปอร์เซ็นต์ลอยเหนือถาด -->
+                                <g transform="translate(635, 314)">
+                                    <rect x="-36" y="-12" width="72" height="24" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+                                    <text id="right-pan-label" x="0" y="4" text-anchor="middle" fill="#6d28d9" font-family="Inter, Prompt, sans-serif" font-size="13" font-weight="700">80%</text>
+                                </g>
+
+                                <!-- ตัวถาดตราชั่งฝั่งขวา -->
+                                <g filter="url(#softShadow)">
+                                    <path d="M 556 276 L 714 276 L 702 290 C 698 294 692 295 685 295 L 585 295 C 578 295 572 294 568 290 Z" fill="#4c1d95" />
+                                    <rect x="554" y="273" width="162" height="6" rx="3" fill="#7c3aed" />
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- จุดหมุนแกนกลาง (Fulcrum Hub - อยู่ด้านหน้าสุดและเปลี่ยนสี/สั่นตามสถานะ) -->
+                        <g id="fulcrum-group">
+                            <circle id="fulcrum-pulse" cx="400" cy="155" r="24" fill="#10b981" opacity="0.25" class="status-pulse" />
+                            <circle cx="400" cy="155" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#softShadow)" />
+                            <circle id="fulcrum-ring" cx="400" cy="155" r="15" fill="#10b981" class="transition-colors duration-300" />
+                            <circle cx="400" cy="155" r="6" fill="#ffffff" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- ส่วนควบคุม: สไลเดอร์ 2 ตัว และ ปุ่มจำลองสถานการณ์ 4 ปุ่ม -->
+                <div class="p-5 sm:p-6 space-y-6 bg-white">
+                    
+                    <!-- สไลเดอร์ปรับน้ำหนักทั้ง 2 ฝั่ง -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        
+                        <!-- ตัวควบคุมฝั่งซ้าย: AI Adoption -->
+                        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label for="adoption-slider" class="text-sm font-bold text-blue-950 flex items-center gap-1.5">
+                                    <span>🚀</span> ระดับการผลักดัน AI Adoption
+                                </label>
+                                <span id="adoption-value-badge" class="font-num text-base font-extrabold text-blue-600 bg-white px-2.5 py-0.5 rounded-lg border border-blue-200 shadow-2xs">
+                                    80%
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="adjustValue('adoption', -5)" aria-label="ลดค่า AI Adoption 5%" class="w-8 h-8 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold hover:bg-blue-100 active:scale-95 transition flex items-center justify-center shrink-0">−</button>
+                                <input id="adoption-slider" type="range" min="0" max="100" value="80" class="w-full slider-adoption">
+                                <button type="button" onclick="adjustValue('adoption', 5)" aria-label="เพิ่มค่า AI Adoption 5%" class="w-8 h-8 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold hover:bg-blue-100 active:scale-95 transition flex items-center justify-center shrink-0">+</button>
+                            </div>
+                            
+                            <div class="flex justify-between text-[11px] text-blue-700/80 font-medium">
+                                <span>0% (ยังไม่เริ่มใช้)</span>
+                                <span id="adoption-level-text" class="font-semibold text-blue-800">ขยายผลเต็มรูปแบบ</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                        <!-- ตัวควบคุมฝั่งขวา: AI Governance -->
+                        <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label for="governance-slider" class="text-sm font-bold text-purple-950 flex items-center gap-1.5">
+                                    <span>🛡️</span> ระดับความเข้มงวด AI Governance
+                                </label>
+                                <span id="governance-value-badge" class="font-num text-base font-extrabold text-purple-600 bg-white px-2.5 py-0.5 rounded-lg border border-purple-200 shadow-2xs">
+                                    80%
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="adjustValue('governance', -5)" aria-label="ลดค่า AI Governance 5%" class="w-8 h-8 rounded-lg bg-white border border-purple-200 text-purple-700 font-bold hover:bg-purple-100 active:scale-95 transition flex items-center justify-center shrink-0">−</button>
+                                <input id="governance-slider" type="range" min="0" max="100" value="80" class="w-full slider-governance">
+                                <button type="button" onclick="adjustValue('governance', 5)" aria-label="เพิ่มค่า AI Governance 5%" class="w-8 h-8 rounded-lg bg-white border border-purple-200 text-purple-700 font-bold hover:bg-purple-100 active:scale-95 transition flex items-center justify-center shrink-0">+</button>
+                            </div>
+                            
+                            <div class="flex justify-between text-[11px] text-purple-700/80 font-medium">
+                                <span>0% (ไร้การควบคุม)</span>
+                                <span id="governance-level-text" class="font-semibold text-purple-800">กำกับดูแลครอบคลุม</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ปุ่มจำลองสถานการณ์สำเร็จรูป (Scenario Presets 4 ปุ่ม) -->
+                    <div class="pt-1">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                🎯 จำลองสถานการณ์ตัวอย่าง (Scenario Presets)
+                            </span>
+                            <span class="text-xs text-slate-400">คลิกเพื่อทดสอบผลกระทบ</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="preset-buttons-container">
+                            <!-- ปุ่ม 1: เอียงซ้าย -->
+                            <button type="button" data-preset="wildwest" onclick="applyPreset(90, 20, 'wildwest')" class="preset-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-rose-50/70 hover:border-rose-300 transition-all flex items-start justify-between gap-2 group">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-800">
+                                        ⚠️ เอียงซ้าย: เน้น Adoption ล้ำหน้าเกินไป
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Wild West / Uncontrolled</div>
+                                </div>
+                                <span class="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 shrink-0">
+                                    90 / 20
+                                </span>
+                            </button>
+
+                            <!-- ปุ่ม 2: สมดุล -->
+                            <button type="button" data-preset="balanced" onclick="applyPreset(80, 80, 'balanced')" class="preset-btn text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 hover:bg-emerald-50 transition-all flex items-start justify-between gap-2 group shadow-2xs">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-emerald-900">
+                                        ⚖️ สมดุล: เติบโตอย่างยั่งยืน
+                                    </div>
+                                    <div class="text-[11px] text-emerald-700 mt-0.5">Responsible AI Scaling</div>
+                                </div>
+                                <span class="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-700 shrink-0">
+                                    80 / 80
+                                </span>
+                            </button>
+
+                            <!-- ปุ่ม 3: เอียงขวา -->
+                            <button type="button" data-preset="bottleneck" onclick="applyPreset(25, 90, 'bottleneck')" class="preset-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/70 hover:border-amber-300 transition-all flex items-start justify-between gap-2 group">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-800">
+                                        🛑 เอียงขวา: เน้น Governance เข้มงวดเกินไป
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Over-Regulation / Bottleneck</div>
+                                </div>
+                                <span class="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 shrink-0">
+                                    25 / 90
+                                </span>
+                            </button>
+
+                            <!-- ปุ่ม 4: หยุดนิ่ง -->
+                            <button type="button" data-preset="passive" onclick="applyPreset(15, 15, 'passive')" class="preset-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 hover:border-slate-300 transition-all flex items-start justify-between gap-2 group">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-800">
+                                        💤 หยุดนิ่ง: ต่ำทั้งคู่
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Passive / Obsolescence</div>
+                                </div>
+                                <span class="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 shrink-0">
+                                    15 / 15
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==================== 3. แผงวิเคราะห์สถานะและความเสี่ยงแบบเรียลไทม์ (5 คอลัมน์) ==================== -->
+            <aside aria-label="แผงวิเคราะห์สถานะและความเสี่ยง" id="dashboard-panel" class="lg:col-span-5 bg-white rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden transition-colors duration-300">
+                
+                <!-- ส่วนหัวการ์ดวิเคราะห์: Status Badge & Stability Index -->
+                <div id="dashboard-header" class="p-5 sm:p-6 bg-emerald-50/70 border-b border-emerald-200/80 transition-colors duration-300">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-2xs">
+                            ⚖️ สมดุลและเติบโตยั่งยืน
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Real-Time Analysis</span>
+                    </div>
+
+                    <h2 id="scenario-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                        Responsible AI Scaling: นวัตกรรมเติบโตควบคู่ความปลอดภัย
+                    </h2>
+
+                    <!-- ดัชนีความเสถียร (Stability Index) -->
+                    <div class="mt-4 bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-semibold text-slate-700">ดัชนีความเสถียรทางธุรกิจ (Stability Index)</span>
+                            <span id="stability-score" class="font-num font-extrabold text-base text-emerald-600">96 / 100</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="stability-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 96%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- เนื้อหาวิเคราะห์เชิงลึก -->
+                <div class="p-5 sm:p-6 space-y-5">
+                    
+                    <!-- 1. ภาพรวมสถานการณ์ทางธุรกิจ (Business Impact) -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                            <span>📊</span> ภาพรวมสถานการณ์ทางธุรกิจ (Business Impact)
+                        </h3>
+                        <p id="business-impact-text" class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                            องค์กรสามารถนำ AI มาเพิ่มประสิทธิภาพการทำงานและสร้างโมเดลธุรกิจใหม่ได้อย่างรวดเร็ว ภายใต้กรอบการกำกับดูแลที่รัดกุม สร้างความเชื่อมั่นสูงสุดแก่ลูกค้า คู่ค้า และนักลงทุน
+                        </p>
+                    </div>
+
+                    <!-- 2. ความเสี่ยงและผลกระทบที่เกิดขึ้น (Key Risks) -->
+                    <div>
+                        <h3 id="risks-heading" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                            <span>🔍</span> จุดแข็งและผลลัพธ์เชิงบวกที่เกิดขึ้น
+                        </h3>
+                        <ul id="key-risks-list" class="space-y-2 text-sm text-slate-700">
+                            <!-- เติมข้อมูลอัตโนมัติผ่าน JavaScript -->
+                        </ul>
+                    </div>
+
+                    <!-- 3. ข้อเสนอแนะในการปรับสมดุล (Actionable Next Steps) -->
+                    <div id="next-steps-box" class="rounded-xl p-4 bg-emerald-50/60 border border-emerald-200/80 transition-colors duration-300">
+                        <h3 id="next-steps-heading" class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2 flex items-center gap-1.5">
+                            <span>🧭</span> ข้อเสนอแนะในการรักษาสมดุล (Actionable Next Steps)
+                        </h3>
+                        <ul id="next-steps-list" class="space-y-1.5 text-xs sm:text-sm text-emerald-950">
+                            <!-- เติมข้อมูลอัตโนมัติผ่าน JavaScript -->
+                        </ul>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+
+        <!-- ==================== 4. ส่วนสรุปองค์ประกอบสำคัญของทั้ง 2 ฝั่ง (KEY PILLARS COMPARISON) ==================== -->
+        <section aria-label="องค์ประกอบสำคัญของ AI Adoption และ AI Governance" class="pt-2">
+            <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100 mb-2">
+                    Practical Execution Blueprint
+                </span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                    องค์ประกอบสำคัญที่องค์กรต้องขับเคลื่อนควบคู่กัน
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5">
+                    การสร้างสมดุลที่แท้จริงไม่ได้แปลว่าต้องลดความเร็วของนวัตกรรม แต่คือการยกระดับเสาหลักทั้ง 2 ฝั่งให้เติบโตไปพร้อมกัน
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- การ์ดฝั่งซ้าย: AI Adoption -->
+                <div class="bg-white rounded-2xl border border-blue-200/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-5 sm:p-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-md">
+                                ฝั่งซ้าย • คันเร่งทางธุรกิจ
+                            </span>
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="text-xl font-bold mt-3">AI Adoption (การประยุกต์ใช้และสร้างนวัตกรรม)</h3>
+                        <p class="text-blue-100 text-xs sm:text-sm mt-1">
+                            เปลี่ยนศักยภาพของเทคโนโลยี AI ให้เป็นผลิตภาพ รายได้ และความได้เปรียบในการแข่งขัน
+                        </p>
+                    </div>
+                    
+                    <div class="p-5 sm:p-6 space-y-4 flex-grow">
+                        <!-- Pillar 1 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-blue-50/50 border border-blue-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0 mt-0.5">1</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การค้นหา Use Cases ที่สร้างคุณค่า</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    คัดเลือกโจทย์ธุรกิจที่ชัดเจน (High-Impact Use Cases) ทั้งการลดต้นทุน ลดงานซ้ำซ้อน และยกระดับประสบการณ์ลูกค้า
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 2 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-blue-50/50 border border-blue-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0 mt-0.5">2</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การพัฒนาทักษะพนักงาน (AI Literacy & Upskilling)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    เสริมทักษะ Prompt Engineering ความเข้าใจข้อจำกัดของ AI และทักษะการประยุกต์ใช้ในแต่ละสายงานอย่างทั่วถึง
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 3 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-blue-50/50 border border-blue-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0 mt-0.5">3</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การจัดหาเครื่องมือและโครงสร้างพื้นฐาน</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    จัดเตรียม Enterprise AI Tools ที่ปลอดภัยและพร้อมใช้งาน ลดแรงจูงใจในการแอบใช้เครื่องมือสาธารณะนอกระบบ
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 4 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-blue-50/50 border border-blue-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0 mt-0.5">4</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การสร้างวัฒนธรรมทดลองและเรียนรู้</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    เปิดพื้นที่ปลอดภัย (AI Sandbox) ให้ทีมงานได้ทดลองสร้างต้นแบบ แบ่งปันบทเรียน และขยายผลความสำเร็จข้ามหน่วยงาน
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดฝั่งขวา: AI Governance -->
+                <div class="bg-white rounded-2xl border border-purple-200/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-5 sm:p-6 bg-gradient-to-r from-purple-600 to-violet-700 text-white">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-md">
+                                ฝั่งขวา • พวงมาลัยและเบรก
+                            </span>
+                            <span class="text-2xl">🛡️</span>
+                        </div>
+                        <h3 class="text-xl font-bold mt-3">AI Governance (การกำกับดูแลและความปลอดภัย)</h3>
+                        <p class="text-purple-100 text-xs sm:text-sm mt-1">
+                            วางกรอบกติกาและระบบป้องกันเพื่อให้การใช้งาน AI โปร่งใส ปลอดภัย ถูกกฎหมาย และเชื่อถือได้
+                        </p>
+                    </div>
+                    
+                    <div class="p-5 sm:p-6 space-y-4 flex-grow">
+                        <!-- Pillar 1 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-purple-50/50 border border-purple-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0 mt-0.5">1</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">นโยบายการใช้งานและความปลอดภัยข้อมูล (Data Privacy & Security)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    กำหนดชั้นความลับของข้อมูล (Data Classification) ป้องกันการป้อนข้อมูลลูกค้าหรือความลับบริษัทเข้าสู่ระบบภายนอก
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 2 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-purple-50/50 border border-purple-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0 mt-0.5">2</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การตรวจสอบอคติและความถูกต้อง (Bias & Hallucination Control)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    มีกระบวนการประเมินคุณภาพผลลัพธ์ของโมเดล ลดความเสี่ยงจากข้อมูลเท็จ (Hallucination) และความลำเอียงที่ไม่เป็นธรรม
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 3 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-purple-50/50 border border-purple-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0 mt-0.5">3</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การมีมนุษย์ร่วมตัดสินใจ (Human-in-the-Loop)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    กำหนดจุดตรวจสอบโดยผู้เชี่ยวชาญก่อนนำผลลัพธ์จาก AI ไปตัดสินใจในเรื่องสำคัญทางธุรกิจ การเงิน หรือบริการลูกค้า
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Pillar 4 -->
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-purple-50/50 border border-purple-100/80">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0 mt-0.5">4</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">การปฏิบัติตามกฎหมายและมาตรฐาน (Compliance & Audit)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    สอดคล้องกับกฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA) กฎหมายลิขสิทธิ์ และมาตรฐานสากล (เช่น ISO/IEC 42001) พร้อมตรวจสอบย้อนกลับได้
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                💡 <span class="text-slate-900 font-semibold">ข้อคิดสำหรับผู้บริหาร:</span> “AI Adoption ที่ไร้การกำกับดูแล คือความเสี่ยงที่รอวันปะทุ — ส่วน AI Governance ที่ไร้นวัตกรรม คือการหยุดนิ่งที่รอวันล้าหลัง”
+            </p>
+            <span class="text-xs text-slate-400 shrink-0">
+                Interactive Executive Learning Tool
+            </span>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // สถานะเริ่มต้นของระบบ (เริ่มต้นที่โหมดสมดุล 80% / 80%)
+        const state = {
+            adoption: 80,
+            governance: 80,
+            currentAngle: 0,
+            targetAngle: 0,
+            activePreset: 'balanced'
+        };
+
+        // อ้างอิง DOM Elements
+        const adoptionSlider = document.getElementById('adoption-slider');
+        const governanceSlider = document.getElementById('governance-slider');
+        const adoptionBadge = document.getElementById('adoption-value-badge');
+        const governanceBadge = document.getElementById('governance-value-badge');
+        const adoptionLevelText = document.getElementById('adoption-level-text');
+        const governanceLevelText = document.getElementById('governance-level-text');
+
+        // SVG Elements
+        const beamGroup = document.getElementById('scale-beam-group');
+        const leftPanGroup = document.getElementById('left-pan-group');
+        const rightPanGroup = document.getElementById('right-pan-group');
+        const leftPanLabel = document.getElementById('left-pan-label');
+        const rightPanLabel = document.getElementById('right-pan-label');
+        const leftWeightsContainer = document.getElementById('left-weights-container');
+        const rightWeightsContainer = document.getElementById('right-weights-container');
+        const fulcrumGroup = document.getElementById('fulcrum-group');
+        const fulcrumRing = document.getElementById('fulcrum-ring');
+        const fulcrumPulse = document.getElementById('fulcrum-pulse');
+
+        // Tilt Indicator Elements
+        const tiltIndicator = document.getElementById('tilt-indicator');
+        const tiltDot = document.getElementById('tilt-dot');
+        const tiltText = document.getElementById('tilt-text');
+
+        // Dashboard Elements
+        const dashboardPanel = document.getElementById('dashboard-panel');
+        const dashboardHeader = document.getElementById('dashboard-header');
+        const statusBadge = document.getElementById('status-badge');
+        const scenarioTitle = document.getElementById('scenario-title');
+        const stabilityScore = document.getElementById('stability-score');
+        const stabilityBar = document.getElementById('stability-bar');
+        const businessImpactText = document.getElementById('business-impact-text');
+        const risksHeading = document.getElementById('risks-heading');
+        const keyRisksList = document.getElementById('key-risks-list');
+        const nextStepsBox = document.getElementById('next-steps-box');
+        const nextStepsHeading = document.getElementById('next-steps-heading');
+        const nextStepsList = document.getElementById('next-steps-list');
+
+        /**
+         * อัปเดตพื้นหลังไล่ระดับสีของ Range Slider ให้ตรงกับค่าปัจจุบัน
+         */
+        function updateSliderTrack(slider, colorHex) {
+            const val = Number(slider.value);
+            slider.style.background = `linear-gradient(to right, ${colorHex} 0%, ${colorHex} ${val}%, #e2e8f0 ${val}%, #e2e8f0 100%)`;
+        }
+
+        /**
+         * แปลงตัวเลขเปอร์เซ็นต์เป็นคำอธิบายระดับสั้นๆ
+         */
+        function getLevelDescriptor(val, type) {
+            if (type === 'adoption') {
+                if (val === 0) return 'ยังไม่เริ่มต้น';
+                if (val <= 30) return 'ทดลองวงจำกัด';
+                if (val <= 60) return 'เริ่มใช้งานจริง';
+                if (val <= 85) return 'ขยายผลเต็มรูปแบบ';
+                return 'เร่งเครื่องสูงสุด';
+            } else {
+                if (val === 0) return 'ไร้การกำกับดูแล';
+                if (val <= 30) return 'นโยบายพื้นฐาน';
+                if (val <= 60) return 'ควบคุมปานกลาง';
+                if (val <= 85) return 'กำกับดูแลครอบคลุม';
+                return 'เข้มงวดสูงสุด';
+            }
+        }
+
+        /**
+         * วาดก้อนน้ำหนัก (Weight Blocks) บนถาดตราชั่งทั้ง 2 ฝั่งตามระดับคะแนน 0 - 100%
+         */
+        function renderPanWeights(container, centerX, value, gradientId, strokeColor) {
+            container.innerHTML = '';
+            if (value <= 0) return;
+
+            // แบ่งเป็นก้อนน้ำหนักสูงสุด 5 ชั้น (ชั้นละ 20%)
+            const maxBlocks = 5;
+            const fullBlocks = Math.floor(value / 20);
+            const remainder = value % 20;
+            const totalBlocksToDraw = remainder > 0 ? fullBlocks + 1 : fullBlocks;
+
+            const baseY = 272; // ตำแหน่งบนผิวถาดตราชั่ง
+            const blockHeight = 14;
+            const gap = 2.5;
+
+            for (let i = 0; i < totalBlocksToDraw; i++) {
+                const isPartial = (i === fullBlocks && remainder > 0);
+                const ratio = isPartial ? Math.max(0.35, remainder / 20) : 1;
+                
+                // ความกว้างเรียวเล็กน้อยตามชั้นที่สูงขึ้นให้ดูมีมิติ
+                const baseWidth = 96 - (i * 5);
+                const w = baseWidth * (isPartial ? (0.6 + 0.4 * ratio) : 1);
+                const h = blockHeight * (isPartial ? (0.65 + 0.35 * ratio) : 1);
+                
+                // คำนวณพิกัด Y สะสมจากล่างขึ้นบน
+                let yPos = baseY;
+                for (let prev = 0; prev <= i; prev++) {
+                    const prevPartial = (prev === fullBlocks && remainder > 0);
+                    const prevRatio = prevPartial ? Math.max(0.35, remainder / 20) : 1;
+                    const prevH = blockHeight * (prevPartial ? (0.65 + 0.35 * prevRatio) : 1);
+                    yPos -= (prevH + (prev > 0 ? gap : 1));
+                }
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', (centerX - w / 2).toFixed(1));
+                rect.setAttribute('y', yPos.toFixed(1));
+                rect.setAttribute('width', w.toFixed(1));
+                rect.setAttribute('height', h.toFixed(1));
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('fill', `url(#${gradientId})`);
+                rect.setAttribute('stroke', strokeColor);
+                rect.setAttribute('stroke-width', '1');
+                if (isPartial) {
+                    rect.setAttribute('opacity', '0.85');
+                }
+                container.appendChild(rect);
+
+                // เส้นไฮไลต์บนก้อนน้ำหนักแต่ละก้อน
+                const highlight = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                highlight.setAttribute('x1', (centerX - w / 2 + 5).toFixed(1));
+                highlight.setAttribute('y1', (yPos + 2.5).toFixed(1));
+                highlight.setAttribute('x2', (centerX + w / 2 - 5).toFixed(1));
+                highlight.setAttribute('y2', (yPos + 2.5).toFixed(1));
+                highlight.setAttribute('stroke', '#ffffff');
+                highlight.setAttribute('stroke-width', '1.2');
+                highlight.setAttribute('opacity', '0.45');
+                highlight.setAttribute('stroke-linecap', 'round');
+                container.appendChild(highlight);
+            }
+        }
+
+        /**
+         * วิเคราะห์สถานะและสร้างข้อมูลสำหรับแผง Dashboard แบบเรียลไทม์
+         */
+        function analyzeScenario(adoption, governance) {
+            const diff = governance - adoption; // บวก = เอียงขวา (Governance มากกว่า), ลบ = เอียงซ้าย (Adoption มากกว่า)
+            const absDiff = Math.abs(diff);
+            const avg = (adoption + governance) / 2;
+
+            // 1. กรณีเอียงซ้าย: Adoption ล้ำหน้า Governance
+            if (adoption - governance > 12) {
+                const isSevere = (adoption - governance) > 35;
+                const stability = Math.max(12, Math.round(75 - (adoption - governance) * 0.85));
+                
+                return {
+                    theme: isSevere ? 'danger' : 'warning',
+                    fulcrumColor: isSevere ? '#ef4444' : '#f59e0b',
+                    shake: isSevere,
+                    tiltLabel: `เอียงซ้าย (Adoption นำ ${adoption - governance}%)`,
+                    badgeText: isSevere ? '⚠️ วิกฤตเอียงซ้าย: เร่งเครื่องไร้การควบคุม' : '⚡ เฝ้าระวังเอียงซ้าย: นวัตกรรมนำหน้าการกำกับ',
+                    title: isSevere 
+                        ? 'Wild West / Uncontrolled: องค์กรมีความเสี่ยงสูงจากการเร่งใช้ AI' 
+                        : 'Adoption-Heavy: การใช้งานขยายตัวเร็วกว่ากรอบควบคุม',
+                    stability: stability,
+                    impact: isSevere
+                        ? 'องค์กรขับเคลื่อน AI อย่างรวดเร็วแต่ขาดระบบป้องกัน ทำให้เกิดช่องโหว่ด้านความปลอดภัยข้อมูล กฎหมาย และความน่าเชื่อถือ หากเกิดความผิดพลาดจะส่งผลกระทบต่อชื่อเสียงและมูลค่าธุรกิจอย่างรุนแรง'
+                        : 'ทีมงานเริ่มนำ AI มาสร้างผลงานได้ดี แต่มาตรการกำกับดูแลยังตามไม่ทัน เริ่มมีสัญญาณความเสี่ยงจากการใช้งานที่ไม่มีมาตรฐานกลางรองรับ',
+                    risksHeading: '🚨 ความเสี่ยงที่เกิดขึ้น (Key Risks)',
+                    riskIcon: '⚠️',
+                    risks: [
+                        '<strong>ข้อมูลความลับรั่วไหล (Data Leakage):</strong> พนักงานนำข้อมูลลูกค้า ข้อมูลการเงิน หรือซอร์สโค้ดไปป้อนใน AI สาธารณะ',
+                        '<strong>เกิดการใช้งานนอกระบบ (Shadow AI):</strong> พนักงานสมัครใช้เครื่องมือ AI ส่วนตัวโดยที่ฝ่าย IT และ Security ไม่สามารถตรวจสอบได้',
+                        '<strong>ละเมิดกฎหมาย PDPA และลิขสิทธิ์:</strong> เสี่ยงถูกฟ้องร้องหรือปรับทางกฎหมายจากการนำข้อมูลส่วนบุคคลหรือผลงานมีลิขสิทธิ์มาใช้งาน',
+                        '<strong>AI ให้ข้อมูลผิดพลาด (Hallucination):</strong> นำคำตอบที่คลาดเคลื่อนไปใช้อ้างอิงหรือตอบลูกค้าโดยไม่ตรวจสอบ กระทบภาพลักษณ์องค์กร'
+                    ],
+                    nextStepsHeading: '🧭 ข้อเสนอแนะในการปรับสมดุล (ยกระดับฝั่ง Governance)',
+                    nextSteps: [
+                        'ประกาศใช้ <strong>นโยบายการใช้งาน AI (Acceptable Use Policy)</strong> ที่เข้าใจง่ายและชัดเจนทันที',
+                        'จัดหา <strong>Enterprise AI Workspace</strong> ที่ปิดการนำข้อมูลไปเทรนโมเดลต่อ เพื่อดึงพนักงานออกจาก Shadow AI',
+                        'กำหนดจุดตรวจสอบโดยมนุษย์ (<strong>Human-in-the-Loop</strong>) สำหรับงานที่ส่งผลกระทบต่อลูกค้าและกฎหมาย'
+                    ]
+                };
+            }
+
+            // 2. กรณีเอียงขวา: Governance เข้มงวดกว่า Adoption
+            if (governance - adoption > 12) {
+                const isSevere = (governance - adoption) > 35;
+                const stability = Math.max(18, Math.round(78 - (governance - adoption) * 0.8));
+
+                return {
+                    theme: isSevere ? 'danger' : 'warning',
+                    fulcrumColor: isSevere ? '#ef4444' : '#f59e0b',
+                    shake: isSevere,
+                    tiltLabel: `เอียงขวา (Governance นำ ${governance - adoption}%)`,
+                    badgeText: isSevere ? '🛑 วิกฤตเอียงขวา: กฎระเบียบเป็นคอขวด' : '🔒 เฝ้าระวังเอียงขวา: เข้มงวดจนชะลอนวัตกรรม',
+                    title: isSevere 
+                        ? 'Over-Regulation / Bottleneck: ควบคุมเข้มงวดจนธุรกิจเดินหน้าไม่ได้' 
+                        : 'Governance-Heavy: เน้นป้องกันความเสี่ยงจนขาดความคล่องตัว',
+                    stability: stability,
+                    impact: isSevere
+                        ? 'องค์กรมีกฎระเบียบและขั้นตอนอนุมัติที่ซับซ้อนเกินไป จนพนักงานไม่สามารถนำ AI มาใช้ทำงานจริงได้ ลงทุนระบบป้องกันสูงแต่ไม่เกิดผลตอบแทนทางธุรกิจ (ROI) และสูญเสียความสามารถในการแข่งขัน'
+                        : 'มีโครงสร้างการกำกับดูแลที่แข็งแรง แต่พนักงานยังขาดความมั่นใจหรือติดขัดขั้นตอนในการขออนุญาต ทำให้การนำ AI มาสร้างคุณค่าเกิดขึ้นช้ากว่าที่ควร',
+                    risksHeading: '🚨 ความเสี่ยงที่เกิดขึ้น (Key Risks)',
+                    riskIcon: '🛑',
+                    risks: [
+                        '<strong>องค์กรปรับตัวช้า สูญเสียความสามารถในการแข่งขัน:</strong> คู่แข่งที่ใช้ AI ได้คล่องตัวกว่าสามารถลดต้นทุนและแย่งส่วนแบ่งตลาดไปได้',
+                        '<strong>เกิดภาวะคอขวด (Approval Bottleneck):</strong> ขั้นตอนขออนุมัติใช้เครื่องมือหรือข้อมูลใช้เวลานานหลายเดือนจนโครงการหยุดชะงัก',
+                        '<strong>ลงทุนสูงแต่ไม่เกิดนวัตกรรมจริง:</strong> ใช้งบประมาณจำนวนมากไปกับระบบควบคุม แต่ไม่มี Use Case ที่สร้างรายได้หรือลดต้นทุนได้จริง',
+                        '<strong>พนักงานแอบเลี่ยงกฎไปใช้เครื่องมือส่วนตัว:</strong> เมื่อระบบในองค์กรใช้งานยากเกินไป พนักงานจะหันไปใช้ AI นอกระบบผ่านอุปกรณ์ส่วนตัวแทน'
+                    ],
+                    nextStepsHeading: '🧭 ข้อเสนอแนะในการปรับสมดุล (เร่งเครื่องฝั่ง Adoption)',
+                    nextSteps: [
+                        'จัดตั้งพื้นที่ทดลองปลอดภัย (<strong>AI Sandbox</strong>) ที่อนุมัติรวดเร็ว เพื่อให้ทีมงานทดสอบไอเดียได้โดยไม่ติดขั้นตอนซับซ้อน',
+                        'จัดอบรม <strong>AI Literacy & Practical Workshops</strong> เปลี่ยนมุมมองจาก “ข้อห้าม” เป็น “วิธีใช้อย่างปลอดภัย”',
+                        'คัดเลือก <strong>Quick-Win Use Cases</strong> 3–5 โครงการที่เห็นผลลัพธ์ทางธุรกิจชัดเจนภายใน 90 วัน'
+                    ]
+                };
+            }
+
+            // 3. กรณีหยุดนิ่ง: ต่ำทั้งคู่ (Adoption <= 30 และ Governance <= 30)
+            if (avg <= 30) {
+                const stability = Math.max(25, Math.round(30 + avg * 0.8));
+                return {
+                    theme: 'neutral',
+                    fulcrumColor: '#64748b',
+                    shake: false,
+                    tiltLabel: 'หยุดนิ่ง (ระดับต่ำทั้ง 2 ฝั่ง)',
+                    badgeText: '💤 หยุดนิ่ง: ต่ำทั้งคู่ (Passive / Obsolescence)',
+                    title: 'Passive / Obsolescence: องค์กรยังไม่ขยับตัว เสี่ยงถูกทิ้งห่าง',
+                    stability: stability,
+                    impact: 'แม้ตราชั่งจะดูไม่เอียงไปข้างใดข้างหนึ่ง แต่เป็น “สมดุลที่หยุดนิ่ง” องค์กรกำลังเผชิญความเสี่ยงเชิงกลยุทธ์จากการไม่นำเทคโนโลยีมาปรับปรุงกระบวนการทำงาน ขณะที่มาตรฐานอุตสาหกรรมกำลังก้าวไปข้างหน้า',
+                    risksHeading: '🚨 ความเสี่ยงที่เกิดขึ้น (Key Risks)',
+                    riskIcon: '📉',
+                    risks: [
+                        '<strong>องค์กรล้าหลัง คู่แข่งแย่งส่วนแบ่งตลาด:</strong> คู่แข่งสามารถส่งมอบสินค้าและบริการได้เร็วกว่าและต้นทุนต่ำกว่าด้วยพลังของ AI',
+                        '<strong>ประสิทธิภาพการทำงานต่ำกว่ามาตรฐานอุตสาหกรรม:</strong> พนักงานยังเสียเวลากับงานซ้ำซ้อน (Manual Work) แทนที่จะสร้างมูลค่าเพิ่ม',
+                        '<strong>สูญเสียบุคลากรที่มีความสามารถ (Talent Drain):</strong> คนรุ่นใหม่และผู้เชี่ยวชาญมองหาองค์กรที่เปิดรับเทคโนโลยีสมัยใหม่ในการทำงาน',
+                        '<strong>ขาดความพร้อมเมื่อต้องเร่งปรับตัวฉุกเฉิน:</strong> หากต้องเร่งใช้ AI ในอนาคตโดยไม่มีรากฐาน Governance มาก่อน จะเกิดความโกลาหลสูง'
+                    ],
+                    nextStepsHeading: '🧭 ข้อเสนอแนะในการเริ่มต้น (ยกระดับทั้ง 2 ฝั่งพร้อมกัน)',
+                    nextSteps: [
+                        'กำหนด <strong>AI Vision และเป้าหมายระดับผู้บริหาร</strong> เพื่อส่งสัญญาณความสำคัญให้ทั้งองค์กรรับทราบ',
+                        'เริ่มโครงการนำร่อง (<strong>Pilot Program</strong>) ในหน่วยงานที่มีความพร้อม ควบคู่กับการออกกฎพื้นฐาน 5 ข้อ',
+                        'สำรวจความพร้อมด้านข้อมูล (Data Readiness) และจัดอบรมสร้างความตระหนักรู้ด้าน AI ให้พนักงานทุกระดับ'
+                    ]
+                };
+            }
+
+            // 4. กรณีสมดุลระดับปานกลาง (30 < avg < 65 และ absDiff <= 12)
+            if (avg < 65) {
+                const stability = Math.round(76 + (avg - 30) * 0.35 - absDiff * 0.5);
+                return {
+                    theme: 'balanced-mid',
+                    fulcrumColor: '#0d9488',
+                    shake: false,
+                    tiltLabel: `สมดุลระดับเริ่มต้น (ต่างกัน ${absDiff}%)`,
+                    badgeText: '🌱 สมดุลระยะเริ่มต้น: กำลังวางรากฐาน',
+                    title: 'Balanced Foundation: ก้าวเดินอย่างมั่นคง พร้อมขยายผล',
+                    stability: stability,
+                    impact: 'องค์กรรักษาสมดุลระหว่างการทดลองใช้งานและการวางกรอบควบคุมได้ดีในระดับเริ่มต้น ความเสี่ยงอยู่ในเกณฑ์ที่บริหารจัดการได้ และมีฐานรากที่พร้อมสำหรับการขยายสเกลในระยะถัดไป',
+                    risksHeading: '✨ ผลลัพธ์และข้อควรระวังในระยะนี้',
+                    riskIcon: '🔹',
+                    risks: [
+                        '<strong>ควบคุมความเสี่ยงได้ดีในวงจำกัด:</strong> โครงการนำร่องดำเนินไปอย่างปลอดภัยและสร้างการเรียนรู้ให้ทีมงาน',
+                        '<strong>ข้อควรระวังเรื่องความเร็ว (Scale Gap):</strong> หากคงระดับนี้ไว้นานเกินไป อาจเก็บเกี่ยวผลประโยชน์ทางธุรกิจได้ไม่เต็มศักยภาพ',
+                        '<strong>ต้องอัปเกรดกติกาตามเทคโนโลยี:</strong> เมื่อเริ่มเชื่อม AI เข้ากับข้อมูลภายในองค์กร ต้องยกระดับมาตรการความปลอดภัยตามไปด้วย'
+                    ],
+                    nextStepsHeading: '🧭 ข้อเสนอแนะในการยกระดับสู่ขั้นถัดไป',
+                    nextSteps: [
+                        'ขยายผล Use Cases ที่ประสบความสำเร็จจากระดับทีมสู่ระดับองค์กร (<strong>Department-to-Enterprise Scaling</strong>)',
+                        'นำระบบ <strong>Automated Monitoring</strong> มาช่วยตรวจสอบคุณภาพและความปลอดภัยของ AI แทนการตรวจด้วยคนทั้งหมด',
+                        'ตั้งคณะทำงานร่วม (<strong>AI Governance Committee</strong>) ระหว่างฝ่ายธุรกิจ IT กฎหมาย และ HR'
+                    ]
+                };
+            }
+
+            // 5. กรณีสมดุลระดับสูง (avg >= 65 และ absDiff <= 12) - Ideal State
+            const stability = Math.min(99, Math.round(92 + (avg - 65) * 0.2 - absDiff * 0.6));
+            return {
+                theme: 'optimal',
+                fulcrumColor: '#10b981',
+                shake: false,
+                tiltLabel: absDiff === 0 ? 'สมดุลสมบูรณ์ (0.0°)' : `สมดุลยอดเยี่ยม (ต่างกัน ${absDiff}%)`,
+                badgeText: '⚖️ สมดุล: เติบโตอย่างยั่งยืน',
+                title: 'Responsible AI Scaling: นวัตกรรมเติบโตควบคู่ความปลอดภัย',
+                stability: stability,
+                impact: 'องค์กรบรรลุจุดสมดุลเชิงกลยุทธ์ สามารถเร่งสร้างนวัตกรรมและเพิ่มผลิตภาพด้วย AI ได้เต็มศักยภาพ ภายใต้เกราะป้องกันด้านความปลอดภัย จริยธรรม และกฎหมายที่แข็งแกร่ง สร้างความเชื่อมั่นให้ลูกค้าและนักลงทุนอย่างยั่งยืน',
+                risksHeading: '✨ คุณค่าทางธุรกิจและจุดแข็งที่เกิดขึ้น',
+                riskIcon: '✅',
+                risks: [
+                    '<strong>ขยายผลการใช้งาน AI ได้อย่างรวดเร็วและมั่นใจ:</strong> ทีมงานมีเครื่องมือพร้อมใช้และรู้ขอบเขตที่ปลอดภัยชัดเจน',
+                    '<strong>สร้างความเชื่อมั่นให้ลูกค้าและผู้ถือหุ้น (Digital Trust):</strong> ความโปร่งใสและการคุ้มครองข้อมูลกลายเป็นจุดแข็งในการแข่งขัน',
+                    '<strong>ลดความเสี่ยงด้านกฎหมายและชื่อเสียง:</strong> มีระบบตรวจสอบอคติ ความถูกต้อง และการมีมนุษย์กำกับดูแลครบวงจร',
+                    '<strong>เกิดผลตอบแทนจากการลงทุน (AI ROI) อย่างเป็นรูปธรรม:</strong> วัดผลได้ทั้งประสิทธิภาพการทำงานที่เพิ่มขึ้นและต้นทุนที่ลดลง'
+                ],
+                nextStepsHeading: '🧭 ข้อเสนอแนะในการรักษาความเป็นผู้นำ',
+                nextSteps: [
+                    'ทำ <strong>Continuous AI Audit</strong> และทบทวนนโยบายอย่างสม่ำเสมอให้ทันต่อเทคโนโลยีใหม่ (เช่น Autonomous AI Agents)',
+                    'ยกระดับมาตรฐานสู่ระดับสากล (เช่น <strong>ISO/IEC 42001</strong>) เพื่อสร้างความได้เปรียบในตลาดโลก',
+                    'สร้างเครือข่าย <strong>AI Champions</strong> ภายในองค์กรเพื่อถ่ายทอดนวัตกรรมและวัฒนธรรมการใช้ AI อย่างรับผิดชอบอย่างต่อเนื่อง'
+                ]
+            };
+        }
+
+        /**
+         * อัปเดต UI ทั้งหมดเมื่อค่าเปลี่ยนแปลง
+         */
+        function updateDashboardAndScale() {
+            const A = state.adoption;
+            const G = state.governance;
+
+            // อัปเดตตัวเลขบน Badge และ Track
+            adoptionBadge.textContent = `${A}%`;
+            governanceBadge.textContent = `${G}%`;
+            leftPanLabel.textContent = `${A}%`;
+            rightPanLabel.textContent = `${G}%`;
+
+            adoptionLevelText.textContent = getLevelDescriptor(A, 'adoption');
+            governanceLevelText.textContent = getLevelDescriptor(G, 'governance');
+
+            updateSliderTrack(adoptionSlider, '#2563eb');
+            updateSliderTrack(governanceSlider, '#7c3aed');
+
+            // วาดก้อนน้ำหนักบนถาดทั้ง 2 ข้าง
+            renderPanWeights(leftWeightsContainer, 165, A, 'adoptionWeightGrad', '#1e40af');
+            renderPanWeights(rightWeightsContainer, 635, G, 'governanceWeightGrad', '#5b21b6');
+
+            // คำนวณมุมเอียงเป้าหมายของตราชั่ง:
+            // ถ้า Adoption (ซ้าย) > Governance (ขวา) -> diff ติดลบ -> คานหมุนทวนเข็มนาฬิกา (ซ้ายต่ำลง ขวาลอยขึ้น)
+            // จำกัดมุมสูงสุดไว้ที่ -22 ถึง +22 องศาเพื่อความสวยงามสมจริง
+            const rawAngle = (G - A) * 0.25;
+            state.targetAngle = Math.max(-22, Math.min(22, rawAngle));
+
+            // วิเคราะห์ผลลัพธ์สำหรับ Dashboard
+            const analysis = analyzeScenario(A, G);
+
+            // อัปเดตสีและแอนิเมชันที่แกนกลางตราชั่ง (Fulcrum)
+            fulcrumRing.setAttribute('fill', analysis.fulcrumColor);
+            fulcrumPulse.setAttribute('fill', analysis.fulcrumColor);
+            if (analysis.shake) {
+                fulcrumGroup.classList.add('fulcrum-warning-shake');
+            } else {
+                fulcrumGroup.classList.remove('fulcrum-warning-shake');
+            }
+
+            // อัปเดตแถบสถานะมุมเอียงด้านบนตราชั่ง
+            tiltText.textContent = `${analysis.tiltLabel} (${state.targetAngle > 0 ? '+' : ''}${state.targetAngle.toFixed(1)}°)`;
+
+            // กำหนดชุดสีตาม Theme ของสถานการณ์
+            const themeStyles = {
+                optimal: {
+                    panelBorder: 'border-emerald-200',
+                    headerBg: 'bg-emerald-50/70 border-emerald-200/80',
+                    badgeBg: 'bg-emerald-600 text-white',
+                    scoreText: 'text-emerald-600',
+                    barBg: 'bg-emerald-500',
+                    tiltBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    tiltDot: 'bg-emerald-500',
+                    nextBox: 'bg-emerald-50/60 border-emerald-200/80',
+                    nextHead: 'text-emerald-800',
+                    nextText: 'text-emerald-950'
+                },
+                'balanced-mid': {
+                    panelBorder: 'border-teal-200',
+                    headerBg: 'bg-teal-50/70 border-teal-200/80',
+                    badgeBg: 'bg-teal-600 text-white',
+                    scoreText: 'text-teal-600',
+                    barBg: 'bg-teal-500',
+                    tiltBadge: 'bg-teal-50 text-teal-700 border-teal-200',
+                    tiltDot: 'bg-teal-500',
+                    nextBox: 'bg-teal-50/60 border-teal-200/80',
+                    nextHead: 'text-teal-800',
+                    nextText: 'text-teal-950'
+                },
+                warning: {
+                    panelBorder: 'border-amber-300',
+                    headerBg: 'bg-amber-50/80 border-amber-200/80',
+                    badgeBg: 'bg-amber-500 text-white',
+                    scoreText: 'text-amber-600',
+                    barBg: 'bg-amber-500',
+                    tiltBadge: 'bg-amber-50 text-amber-800 border-amber-200',
+                    tiltDot: 'bg-amber-500',
+                    nextBox: 'bg-amber-50/60 border-amber-200/80',
+                    nextHead: 'text-amber-900',
+                    nextText: 'text-amber-950'
+                },
+                danger: {
+                    panelBorder: 'border-rose-300',
+                    headerBg: 'bg-rose-50/80 border-rose-200/80',
+                    badgeBg: 'bg-rose-600 text-white',
+                    scoreText: 'text-rose-600',
+                    barBg: 'bg-rose-500',
+                    tiltBadge: 'bg-rose-50 text-rose-700 border-rose-200',
+                    tiltDot: 'bg-rose-500',
+                    nextBox: 'bg-blue-50/60 border-blue-200/80',
+                    nextHead: 'text-blue-900',
+                    nextText: 'text-slate-800'
+                },
+                neutral: {
+                    panelBorder: 'border-slate-300',
+                    headerBg: 'bg-slate-100/80 border-slate-200',
+                    badgeBg: 'bg-slate-700 text-white',
+                    scoreText: 'text-slate-700',
+                    barBg: 'bg-slate-500',
+                    tiltBadge: 'bg-slate-100 text-slate-700 border-slate-300',
+                    tiltDot: 'bg-slate-500',
+                    nextBox: 'bg-indigo-50/60 border-indigo-200/80',
+                    nextHead: 'text-indigo-900',
+                    nextText: 'text-slate-800'
+                }
+            };
+
+            const s = themeStyles[analysis.theme];
+
+            dashboardPanel.className = `lg:col-span-5 bg-white rounded-2xl border-2 ${s.panelBorder} shadow-sm overflow-hidden transition-colors duration-300`;
+            dashboardHeader.className = `p-5 sm:p-6 ${s.headerBg} border-b transition-colors duration-300`;
+            statusBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold ${s.badgeBg} shadow-2xs`;
+            statusBadge.textContent = analysis.badgeText;
+            scenarioTitle.textContent = analysis.title;
+
+            stabilityScore.className = `font-num font-extrabold text-base ${s.scoreText}`;
+            stabilityScore.textContent = `${analysis.stability} / 100`;
+            stabilityBar.className = `h-full ${s.barBg} rounded-full transition-all duration-500`;
+            stabilityBar.style.width = `${analysis.stability}%`;
+
+            tiltIndicator.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium border transition-colors ${s.tiltBadge}`;
+            tiltDot.className = `w-2 h-2 rounded-full ${s.tiltDot}`;
+
+            businessImpactText.textContent = analysis.impact;
+            risksHeading.textContent = analysis.risksHeading;
+
+            // เติมรายการความเสี่ยง / จุดแข็ง
+            keyRisksList.innerHTML = analysis.risks.map(item => `
+                <li class="flex items-start gap-2.5 bg-slate-50/70 p-2.5 rounded-lg border border-slate-100">
+                    <span class="shrink-0 mt-0.5 text-sm">${analysis.riskIcon}</span>
+                    <span class="leading-relaxed">${item}</span>
+                </li>
+            `).join('');
+
+            // เติมรายการข้อเสนอแนะ
+            nextStepsBox.className = `rounded-xl p-4 border transition-colors duration-300 ${s.nextBox}`;
+            nextStepsHeading.className = `text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${s.nextHead}`;
+            nextStepsHeading.textContent = analysis.nextStepsHeading;
+            nextStepsList.className = `space-y-1.5 text-xs sm:text-sm ${s.nextText}`;
+            nextStepsList.innerHTML = analysis.nextSteps.map(step => `
+                <li class="flex items-start gap-2">
+                    <span class="font-bold mt-0.5">→</span>
+                    <span class="leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            highlightMatchingPreset(A, G);
+        }
+
+        /**
+         * เน้นปุ่ม Scenario Preset หากค่าปัจจุบันตรงกับปุ่มใดปุ่มหนึ่ง
+         */
+        function highlightMatchingPreset(A, G) {
+            const buttons = document.querySelectorAll('.preset-btn');
+            buttons.forEach(btn => {
+                const preset = btn.getAttribute('data-preset');
+                const isMatch = 
+                    (preset === 'wildwest' && A === 90 && G === 20) ||
+                    (preset === 'balanced' && A === 80 && G === 80) ||
+                    (preset === 'bottleneck' && A === 25 && G === 90) ||
+                    (preset === 'passive' && A === 15 && G === 15);
+
+                if (isMatch) {
+                    btn.classList.add('ring-2', 'ring-slate-900/15', 'bg-white', 'border-slate-400', 'shadow-xs');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-slate-900/15', 'bg-white', 'border-slate-400', 'shadow-xs');
+                }
+            });
+        }
+
+        /**
+         * ฟังก์ชันสำหรับปุ่มจำลองสถานการณ์ทั้ง 4 ปุ่ม
+         */
+        function applyPreset(adoptionVal, governanceVal, presetKey) {
+            state.adoption = adoptionVal;
+            state.governance = governanceVal;
+            state.activePreset = presetKey;
+
+            adoptionSlider.value = adoptionVal;
+            governanceSlider.value = governanceVal;
+
+            updateDashboardAndScale();
+        }
+
+        /**
+         * ฟังก์ชันปุ่ม +/- เพื่อปรับค่าทีละขั้นอย่างแม่นยำ
+         */
+        function adjustValue(target, delta) {
+            if (target === 'adoption') {
+                state.adoption = Math.max(0, Math.min(100, state.adoption + delta));
+                adoptionSlider.value = state.adoption;
+            } else {
+                state.governance = Math.max(0, Math.min(100, state.governance + delta));
+                governanceSlider.value = state.governance;
+            }
+            updateDashboardAndScale();
+        }
+
+        /**
+         * ลูปแอนิเมชันฟิสิกส์ (Smooth Spring Interpolation) สำหรับการหมุนคานตราชั่ง
+         * และหมุนถาดทั้ง 2 ข้างสวนทาง (Counter-rotate) ให้ตั้งตรงขนานกับพื้นเสมอ
+         */
+        function animateScaleLoop() {
+            const diff = state.targetAngle - state.currentAngle;
+            if (Math.abs(diff) > 0.01) {
+                state.currentAngle += diff * 0.14;
+            } else {
+                state.currentAngle = state.targetAngle;
+            }
+
+            const angle = state.currentAngle.toFixed(3);
+            const counterAngle = (-state.currentAngle).toFixed(3);
+
+            // หมุนคานตราชั่งรอบแกนกลาง (400, 155)
+            beamGroup.setAttribute('transform', `rotate(${angle} 400 155)`);
+            
+            // หมุนถาดซ้ายสวนทางรอบจุดแขวน (165, 155) เพื่อให้ถาดตั้งตรงเสมอ
+            leftPanGroup.setAttribute('transform', `rotate(${counterAngle} 165 155)`);
+            
+            // หมุนถาดขวาสวนทางรอบจุดแขวน (635, 155) เพื่อให้ถาดตั้งตรงเสมอ
+            rightPanGroup.setAttribute('transform', `rotate(${counterAngle} 635 155)`);
+
+            requestAnimationFrame(animateScaleLoop);
+        }
+
+        // Event Listeners สำหรับ Sliders
+        adoptionSlider.addEventListener('input', (e) => {
+            state.adoption = Number(e.target.value);
+            updateDashboardAndScale();
+        });
+
+        governanceSlider.addEventListener('input', (e) => {
+            state.governance = Number(e.target.value);
+            updateDashboardAndScale();
+        });
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDashboardAndScale();
+            requestAnimationFrame(animateScaleLoop);
+        });
+    </script>
+</body>
+</html>

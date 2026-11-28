@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัดส่วนประชากร รายได้เฉลี่ย สัดส่วนต่อ GDP และโครงสร้างอายุเกษตรกรไทย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-blue: #2563eb;
+      --color-low: #e11d48;
+      --color-low-bg: #ffe4e6;
+      --color-mid: #d97706;
+      --color-mid-bg: #fef3c7;
+      --color-high: #059669;
+      --color-high-bg: #d1fae5;
+      --color-gdp: #4f46e5;
+      --color-gdp-bg: #eef2ff;
+      --color-age-prime: #0d9488;
+      --color-age-prime-bg: #ccfbf1;
+      --color-age-trans: #ea580c;
+      --color-age-trans-bg: #ffedd5;
+      --color-age-senior: #dc2626;
+      --color-age-senior-bg: #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gdp-selector-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-gdp-bg);
+      color: var(--color-gdp);
+      border: 1px solid #c7d2fe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gdp-selector-box select {
+      border: none;
+      background: transparent;
+      color: var(--color-gdp);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .view-tab.active {
+      background: #ffffff;
+      color: var(--accent-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .filter-btn[data-filter="low"].active {
+      background: var(--color-low);
+      border-color: var(--color-low);
+    }
+
+    .filter-btn[data-filter="mid"].active {
+      background: var(--color-mid);
+      border-color: var(--color-mid);
+    }
+
+    .filter-btn[data-filter="high"].active {
+      background: var(--color-high);
+      border-color: var(--color-high);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-primary);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-secondary.active-toggle {
+      background: #eef2ff;
+      border-color: #818cf8;
+      color: #3730a3;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    svg.main-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .bubble-group, .bar-group, .age-bar-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .bubble-group.dimmed, .bar-group.dimmed {
+      opacity: 0.18;
+    }
+
+    .bubble-circle {
+      transition: transform 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .bubble-group:hover .bubble-circle,
+    .bubble-group.selected .bubble-circle {
+      stroke-width: 3.5px;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.18));
+    }
+
+    .age-bar-group:hover rect.age-main-bar {
+      filter: brightness(0.94);
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.24);
+      z-index: 1000;
+      min-width: 270px;
+      max-width: 350px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 4px;
+      font-size: 0.85rem;
+    }
+
+    .tooltip-divider {
+      margin: 7px 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .tooltip-label {
+      color: #cbd5e1;
+    }
+
+    .tooltip-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .tooltip-note {
+      margin-top: 6px;
+      font-size: 0.81rem;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    .legend-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-box.gdp-highlight {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border-color: #c7d2fe;
+    }
+
+    .stat-box.age-highlight {
+      background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 100%);
+      border-color: #fed7aa;
+    }
+
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-box .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 2px 0;
+    }
+
+    .stat-box .sub-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-gdp);
+      margin-bottom: 3px;
+    }
+
+    .stat-box .desc {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .table-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .table-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #f8fafc;
+    }
+
+    tfoot tr td {
+      background: #f1f5f9;
+      font-weight: 700;
+      border-top: 2px solid #cbd5e1;
+      color: var(--text-primary);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .gdp-cell {
+      min-width: 145px;
+    }
+
+    .gdp-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .gdp-bar-bg {
+      width: 68px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .gdp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--color-gdp);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-low { background: var(--color-low-bg); color: var(--color-low); }
+    .pill-mid { background: var(--color-mid-bg); color: var(--color-mid); }
+    .pill-high { background: var(--color-high-bg); color: var(--color-high); }
+    .pill-prime { background: var(--color-age-prime-bg); color: #0f766e; }
+    .pill-trans { background: var(--color-age-trans-bg); color: #c2410c; }
+    .pill-senior { background: var(--color-age-senior-bg); color: #b91c1c; }
+    .pill-youth { background: #e0f2fe; color: #0369a1; }
+    .pill-unknown { background: #f1f5f9; color: #475569; }
+
+    .method-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--color-gdp);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .method-note strong {
+      color: var(--text-primary);
+    }
+
+    /* Insight Cards for Age Impact */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    .insight-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: #ffffff;
+    }
+
+    .insight-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .insight-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .age-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 18px 14px; }
+      .header-title h1 { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CARD 1: MAIN INTERACTIVE VISUALIZATION HUB -->
+    <div class="card">
+      <div class="header">
+        <div class="header-title">
+          <h1>สัดส่วนประชากร รายได้เฉลี่ย สัดส่วนต่อ GDP และโครงสร้างอายุเกษตรกรไทย</h1>
+          <p>วิเคราะห์กำลังแรงงาน 39.8 ล้านคน ค่าจ้างเฉลี่ย 15,812 บาท/เดือน มูลค่า GDP และผลกระทบจากอายุเฉลี่ยเกษตรกร 61 ปี</p>
+        </div>
+        <div class="header-badges">
+          <div class="gdp-selector-box">
+            <span>ฐาน GDP ไทย:</span>
+            <select id="gdpBaseSelect" title="เลือกฐาน GDP ราคาประจำปี">
+              <option value="19.15" selected>19.15 ล้านล้านบาท (เฉลี่ย 2568–2569)</option>
+              <option value="18.95">18.95 ล้านล้านบาท (ปี 2568)</option>
+              <option value="19.45">19.45 ล้านล้านบาท (ประมาณการ 2569)</option>
+            </select>
+          </div>
+          <div class="badge-source">ข้อมูล สสช. &amp; สศช. &amp; ฐานข้อมูลลูกค้า</div>
+        </div>
+      </div>
+
+      <div class="view-tabs" id="viewTabs">
+        <button class="view-tab active" data-view="scatter">1. แผนภูมิการกระจาย (รายได้ vs สัดส่วนแรงงาน)</button>
+        <button class="view-tab" data-view="gdpBar">2. เปรียบเทียบรายได้รวมต่อปี &amp; สัดส่วนต่อ GDP (%)</button>
+        <button class="view-tab" data-view="ageChart">3. โครงสร้างอายุเกษตรกร vs ศักยภาพการหารายได้ (เฉลี่ย 61 ปี)</button>
+      </div>
+
+      <div class="controls-bar">
+        <!-- Occupation Filters (shown for view 1 & 2) -->
+        <div class="filter-group" id="occFilterGroup">
+          <button class="filter-btn active" data-filter="all">ทั้งหมด (9 กลุ่มอาชีพ)</button>
+          <button class="filter-btn" data-filter="low">
+            <span class="dot" style="background: var(--color-low);"></span> ต่ำกว่าค่าเฉลี่ย (&lt; 14,500 บ.)
+          </button>
+          <button class="filter-btn" data-filter="mid">
+            <span class="dot" style="background: var(--color-mid);"></span> ใกล้เคียงค่าเฉลี่ย (14,500–17,500 บ.)
+          </button>
+          <button class="filter-btn" data-filter="high">
+            <span class="dot" style="background: var(--color-high);"></span> สูงกว่าค่าเฉลี่ย (&gt; 17,500 บ.)
+          </button>
+        </div>
+
+        <!-- Age Controls (shown for view 3) -->
+        <div class="filter-group hidden" id="ageControlGroup">
+          <button class="filter-btn active" data-age-mode="raw">สัดส่วนทั้งหมด (รวมไม่ระบุอายุ 100%)</button>
+          <button class="filter-btn" data-age-mode="normalized">ปรับฐานเฉพาะผู้ระบุอายุชัดเจน (ตัดไม่ระบุอายุ 10.11%)</button>
+        </div>
+
+        <div class="action-btns">
+          <button class="btn-secondary active-toggle hidden" id="toggleCapacityCurveBtn">แสดงเส้นดัชนีศักยภาพทำกิน</button>
+          <button class="btn-secondary" id="toggleLabelsBtn">ซ่อน/แสดงป้ายชื่อ</button>
+          <button class="btn-secondary" id="downloadPngBtn">บันทึกเป็นรูปภาพ (PNG)</button>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <svg id="scatterChart" class="main-svg" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="gdpBarChart" class="main-svg hidden" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="ageImpactChart" class="main-svg hidden" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="legend-footer" id="legendFooter">
+        <div class="legend-items" id="legendItems"></div>
+        <div id="legendNote">* ขนาดวงกลมแปรผันตามจำนวนแรงงานในกลุ่มอาชีพนั้น (หน่วย: ล้านคน)</div>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid"></div>
+    </div>
+
+    <!-- CARD 2: OCCUPATION & GDP TABLE -->
+    <div class="card table-section">
+      <h2>ตารางโครงสร้างประชากร รายได้เฉลี่ย และสัดส่วนรายได้รวมต่อ GDP รายกลุ่มอาชีพ</h2>
+      <p class="table-subtitle" id="tableSubtitle"></p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>กลุ่มอาชีพ (ISCO-08)</th>
+              <th class="num">สัดส่วนแรงงาน (%)</th>
+              <th class="num">จำนวน (ล้านคน)</th>
+              <th class="num">รายได้เฉลี่ย (บาท/เดือน)</th>
+              <th class="num">เทียบค่าเฉลี่ย</th>
+              <th class="num">รายได้รวมทั้งกลุ่ม (พันล้านบาท/ปี)</th>
+              <th class="num">สัดส่วนต่อ GDP (%)</th>
+              <th>กลุ่มระดับรายได้</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody"></tbody>
+          <tfoot id="dataTableFoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="method-note">
+        <strong>หมายเหตุการคำนวณสัดส่วนต่อ GDP:</strong>
+        รายได้รวมต่อปีของแต่ละกลุ่มอาชีพคำนวณจาก <code>จำนวนแรงงาน (คน) × รายได้เฉลี่ยต่อเดือน (บาท) × 12 เดือน</code>
+        เมื่อรวมทั้ง 9 กลุ่มอาชีพ (39.8 ล้านคน) จะมีมูลค่ารายได้ส่วนบุคคลรวม <strong>7.32 ล้านล้านบาท/ปี</strong> หรือคิดเป็น
+        <strong id="noteTotalGdpPct">38.25%</strong> ของ GDP ประเทศไทย
+        (ส่วนที่เหลืออีก ~61.75% ของ GDP ในบัญชีประชาชาติ คือ กำไรสุทธิของนิติบุคคล ค่าเสื่อมราคา ภาษีสุทธิจากการผลิต และส่วนเกินจากการดำเนินงานที่ไม่ได้จ่ายเป็นค่าจ้างส่วนบุคคล — ตัวอย่างเช่น ภาคเกษตรสร้างมูลค่าเพิ่มระดับมหภาค <strong>8.8% ของ GDP</strong> แต่เมื่อนับเฉพาะรายได้เงินสด/ค่าตอบแทนส่วนบุคคลของแรงงานเกษตร 10.9 ล้านคน จะคิดเป็น <strong id="noteAgriGdpPct">6.73% ของ GDP</strong>)
+      </div>
+    </div>
+
+    <!-- CARD 3: CUSTOMER AGE DISTRIBUTION & FARMER EARNING CAPACITY ANALYSIS -->
+    <div class="card table-section" id="ageAnalysisSection">
+      <div class="section-header-row">
+        <div>
+          <h2>เจาะลึกโครงสร้างอายุลูกค้าเกษตรกร (อายุเฉลี่ย 61 ปี) กับศักยภาพการทำกินและหารายได้</h2>
+          <p class="table-subtitle" style="margin-bottom: 0;">
+            เชื่อมโยงข้อมูลสัดส่วนลูกค้าตามช่วงอายุ เข้ากับผลิตภาพแรงงานภาคเกษตร (9,860 บาท/เดือน | 6.73% ของ GDP) และกลยุทธ์การออกแบบ Gen AI / สินเชื่อ
+          </p>
+        </div>
+        <div class="age-badge-pill">อายุเฉลี่ยลูกค้า: 61 ปี • กลุ่ม 61 ปีขึ้นไปสูงถึง 39.25%</div>
+      </div>
+
+      <!-- 4 Key Demographic Synthesis Cards -->
+      <div class="insight-grid">
+        <div class="insight-card" style="border-top: 4px solid #dc2626;">
+          <h3>1. สังคมเกษตรกรสูงวัยระดับสุดยอด (61+ ปี = 39.25%)</h3>
+          <p>
+            ลูกค้าอายุ <strong>61 ปีขึ้นไป</strong> มีสัดส่วนรวมกันถึง <strong>39.25%</strong> (61–70 ปี = 18.24%, 71–80 ปี = 11.99%, 80 ปีขึ้นไป = 9.02%) และหากตัดกลุ่มไม่ระบุอายุ (10.11%) ออก สัดส่วนผู้สูงอายุจะพุ่งเป็น <strong>43.67%</strong> ส่งผลให้ไม่สามารถลงแรงหนักในไร่นาได้เต็มที่ ต้องพึ่งพาการจ้างแรงงานและเช่าเครื่องจักรทำให้ต้นทุนต่อไร่สูงขึ้น
+          </p>
+        </div>
+
+        <div class="insight-card" style="border-top: 4px solid #ea580c;">
+          <h3>2. ช่วงเปลี่ยนผ่านและใกล้เกษียณ (51–60 ปี = 18.48%)</h3>
+          <p>
+            เป็นกลุ่มที่มีสัดส่วน<strong>ใหญ่ที่สุดอันดับ 1</strong> เมื่อรวมกับผู้สูงอายุ 61+ ปี จะพบว่า <strong>57.73%</strong> ของฐานลูกค้าทั้งหมดมีอายุเกิน 50 ปี (หรือ <strong>64.23%</strong> ของผู้ที่ระบุอายุ) เป็นช่วงหัวเลี้ยวหัวต่อที่กำลังลดขนาดพื้นที่ทำกินเอง เปลี่ยนไปให้เช่าที่ดิน หรือรอทายาทมารับช่วงต่อ
+          </p>
+        </div>
+
+        <div class="insight-card" style="border-top: 4px solid #0d9488;">
+          <h3>3. วัยแรงงานหลักและคนรุ่นใหม่มีน้อย (21–50 ปี = 28.81%)</h3>
+          <p>
+            กลุ่มวัยทำงานหลักที่มีศักยภาพลงแรงและปรับใช้เทคโนโลยีสูงสุด (21–50 ปี) มีรวมกันเพียง <strong>28.81%</strong> (21–30 ปี = 5.61%, 31–40 ปี = 9.44%, 41–50 ปี = 13.76%) และกลุ่ม Young Farmers (21–40 ปี) มีเพียง <strong>15.05%</strong> สะท้อนปัญหาการขาดแคลนแรงงานทดแทนในภาคเกษตร
+          </p>
+        </div>
+
+        <div class="insight-card" style="border-top: 4px solid #4f46e5;">
+          <h3>4. นัยสำคัญต่อรายได้สุทธิและการ Adopt Gen AI</h3>
+          <p>
+            ความไม่สมดุลระหว่าง <strong>"อายุลูกค้าที่พีคช่วง 51–70 ปี (36.72%)"</strong> กับ <strong>"ศักยภาพการลงแรงที่พีคช่วง 31–50 ปี"</strong> ทำให้รายได้สุทธิต่อครัวเรือนถูกบีบจากต้นทุนค่าจ้าง ดังนั้นระบบ Gen AI เกษตรต้องออกแบบเป็น <strong>Voice-First (สั่งงานด้วยเสียงภาษาถิ่น)</strong> ผ่าน LINE หรือให้ลูกหลานวัย 31–50 ปีเป็น <em>Family Digital Proxy</em> ใช้งานแทน
+          </p>
+        </div>
+      </div>
+
+      <!-- Detailed Age Cohort Breakdown Table -->
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ช่วงอายุลูกค้า</th>
+              <th class="num">สัดส่วนตามข้อมูล (%)</th>
+              <th class="num">ปรับฐานระบุอายุ (%)</th>
+              <th class="num">เทียบฐานแรงงานเกษตร 10.9 ล้านคน</th>
+              <th class="num">ดัชนีศักยภาพทำกิน (0–100)</th>
+              <th>บทบาทและผลกระทบต่อศักยภาพการหารายได้</th>
+              <th>แนวทางยกระดับรายได้ &amp; กลยุทธ์ Gen AI</th>
+            </tr>
+          </thead>
+          <tbody id="ageTableBody"></tbody>
+          <tfoot id="ageTableFoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="method-note" style="border-left-color: #ea580c;">
+        <strong>คำอธิบายดัชนีศักยภาพการทำกินและหารายได้ (Earning &amp; Physical Productivity Index):</strong>
+        ประเมินจากองค์ประกอบ 3 ด้านตามวงจรชีวิตเกษตรกร ได้แก่ (1) <strong>สมรรถนะทางกายภาพในการลงแรงเพาะปลูกเอง</strong> (ลดต้นทุนจ้างแรงงาน), (2) <strong>ประสบการณ์และเงินทุนสะสม</strong> (จุดสูงสุดช่วงอายุ 31–50 ปี), และ (3) <strong>ความสามารถในการเปิดรับเทคโนโลยีและนวัตกรรมเกษตรแม่นยำ</strong> โดยกลุ่ม <strong>ไม่ระบุอายุ (10.11%)</strong> ควรเร่งทำ KYC / Data Cleansing เพื่อจำแนกกลุ่มอายุและเสนอผลิตภัณฑ์ทางการเงินหรือเครื่องมือดิจิทัลได้ตรงจุด
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const NATIONAL_AVG = 15812;
+    const TOTAL_AGRI_WORKERS_MILLION = 10.9; // แรงงานภาคเกษตรไทย 10.9 ล้านคน
+    let gdpTrillionBaht = 19.15;
+
+    const baseOccupations = [
+      {
+        id: 1,
+        shortName: "เกษตรกรและประมง",
+        fullName: "1. เกษตรกรและผู้ปฏิบัติงานด้านเกษตร ป่าไม้ ประมง",
+        populationShare: 27.5,
+        workersMillion: 10.9,
+        avgIncome: 9860,
+        category: "low",
+        categoryLabel: "ต่ำกว่าค่าเฉลี่ย",
+        dx: -12,
+        dy: -36,
+        anchor: "middle"
+      },
+      {
+        id: 2,
+        shortName: "พนักงานบริการและขาย",
+        fullName: "2. พนักงานบริการและพนักงานขาย (ร้านค้า ร้านอาหาร โรงแรม)",
+        populationShare: 20.5,
+        workersMillion: 8.1,
+        avgIncome: 13500,
+        category: "low",
+        categoryLabel: "ต่ำกว่าค่าเฉลี่ย",
+        dx: 0,
+        dy: -31,
+        anchor: "middle"
+      },
+      {
+        id: 3,
+        shortName: "อาชีพงานพื้นฐาน/รับจ้างทั่วไป",
+        fullName: "3. ผู้ประกอบอาชีพงานพื้นฐาน (แรงงานรับจ้างทั่วไป ก่อสร้าง)",
+        populationShare: 11.5,
+        workersMillion: 4.6,
+        avgIncome: 10200,
+        category: "low",
+        categoryLabel: "ต่ำกว่าค่าเฉลี่ย",
+        dx: 0,
+        dy: 32,
+        anchor: "middle"
+      },
+      {
+        id: 4,
+        shortName: "ช่างฝีมือและงานที่เกี่ยวข้อง",
+        fullName: "4. ผู้ปฏิบัติงานด้านช่างฝีมือและงานที่เกี่ยวข้อง",
+        populationShare: 10.5,
+        workersMillion: 4.2,
+        avgIncome: 14800,
+        category: "mid",
+        categoryLabel: "ใกล้เคียงค่าเฉลี่ย",
+        dx: 22,
+        dy: 16,
+        anchor: "start"
+      },
+      {
+        id: 5,
+        shortName: "ผู้ประกอบวิชาชีพเฉพาะทาง",
+        fullName: "5. ผู้ประกอบวิชาชีพเฉพาะทางและช่างเทคนิค (แพทย์ ครู วิศวกร ไอที)",
+        populationShare: 10.5,
+        workersMillion: 4.2,
+        avgIncome: 28500,
+        category: "high",
+        categoryLabel: "สูงกว่าค่าเฉลี่ย",
+        dx: 23,
+        dy: 4,
+        anchor: "start"
+      },
+      {
+        id: 6,
+        shortName: "ผู้ควบคุมเครื่องจักรโรงงาน",
+        fullName: "6. ผู้ควบคุมเครื่องจักรและผู้ปฏิบัติงานประกอบในโรงงาน",
+        populationShare: 9.5,
+        workersMillion: 3.8,
+        avgIncome: 15600,
+        category: "mid",
+        categoryLabel: "ใกล้เคียงค่าเฉลี่ย",
+        dx: 21,
+        dy: -14,
+        anchor: "start"
+      },
+      {
+        id: 7,
+        shortName: "เสมียนและพนักงานสำนักงาน",
+        fullName: "7. เสมียนและพนักงานสำนักงาน",
+        populationShare: 4.5,
+        workersMillion: 1.8,
+        avgIncome: 17200,
+        category: "mid",
+        categoryLabel: "ใกล้เคียงค่าเฉลี่ย",
+        dx: 16,
+        dy: -14,
+        anchor: "start"
+      },
+      {
+        id: 8,
+        shortName: "ผู้บริหารและผู้จัดการ",
+        fullName: "8. ผู้บริหารระดับสูง ข้าราชการอาวุโส และผู้จัดการ",
+        populationShare: 3.8,
+        workersMillion: 1.5,
+        avgIncome: 42000,
+        category: "high",
+        categoryLabel: "สูงกว่าค่าเฉลี่ย",
+        dx: 18,
+        dy: 4,
+        anchor: "start"
+      },
+      {
+        id: 9,
+        shortName: "อื่น ๆ / กองทัพ",
+        fullName: "9. อื่น ๆ (ผู้ปฏิบัติงานในกองทัพและที่จำแนกไม่ได้)",
+        populationShare: 1.7,
+        workersMillion: 0.7,
+        avgIncome: 16500,
+        category: "mid",
+        categoryLabel: "ใกล้เคียงค่าเฉลี่ย",
+        dx: 13,
+        dy: 16,
+        anchor: "start"
+      }
+    ];
+
+    // Customer Age Data from attached chart (Average Age = 61)
+    const customerAgeBrackets = [
+      {
+        id: "age-1",
+        label: "1-10 ปี",
+        share: 0.39,
+        segment: "youth",
+        segmentLabel: "เยาวชน/ผู้เยาว์",
+        capacityScore: 10,
+        roleDesc: "บัญชีเงินฝากเยาวชนที่ผู้ปกครองเปิดให้ ยังไม่มีบทบาทสร้างรายได้หลัก",
+        strategyDesc: "สร้างการออมระยะยาวและทุนการศึกษาบุตรหลานเกษตรกร"
+      },
+      {
+        id: "age-2",
+        label: "11-20 ปี",
+        share: 2.95,
+        segment: "youth",
+        segmentLabel: "เยาวชน/วัยเรียน",
+        capacityScore: 35,
+        roleDesc: "กำลังศึกษาหรือช่วยงานในครัวเรือนเป็นครั้งคราว ความคล่องตัวดิจิทัลสูง",
+        strategyDesc: "ดึงเป็นตัวช่วยใช้งานแอปพลิเคชัน/สมาร์ทโฟนให้ผู้ปกครองในบ้าน"
+      },
+      {
+        id: "age-3",
+        label: "21-30 ปี",
+        share: 5.61,
+        segment: "prime",
+        segmentLabel: "วัยแรงงานหลัก (รุ่นใหม่)",
+        capacityScore: 82,
+        roleDesc: "Young Smart Farmer รุ่นเริ่มต้น มีกำลังกายสูง เปิดรับเทคโนโลยีและตลาดออนไลน์",
+        strategyDesc: "สินเชื่อตั้งตัวเกษตรแม่นยำ + Gen AI วิเคราะห์ตลาดและพืชมูลค่าสูง"
+      },
+      {
+        id: "age-4",
+        label: "31-40 ปี",
+        share: 9.44,
+        segment: "prime",
+        segmentLabel: "วัยแรงงานหลัก (สร้างตัว)",
+        capacityScore: 95,
+        roleDesc: "ศักยภาพลงแรงและบริหารจัดการฟาร์มสูงสุด ขยายพื้นที่/ลงทุนเครื่องจักรได้คล่องตัว",
+        strategyDesc: "กลุ่มเป้าหมายหลัก (Early Adopters) สำหรับ Gen AI วางแผนต้นทุน-ผลผลิต"
+      },
+      {
+        id: "age-5",
+        label: "41-50 ปี",
+        share: 13.76,
+        segment: "prime",
+        segmentLabel: "วัยแรงงานหลัก (เชี่ยวชาญ)",
+        capacityScore: 92,
+        roleDesc: "ประสบการณ์เพาะปลูกสูง มีฐานที่ดินและเครือข่ายการค้า พร้อมยกระดับสู่เกษตรแปลงใหญ่",
+        strategyDesc: "Gen AI ช่วยบริหารจัดการฟาร์มครบวงจรและเป็นตัวแทนดิจิทัลให้ผู้สูงอายุ"
+      },
+      {
+        id: "age-6",
+        label: "51-60 ปี",
+        share: 18.48,
+        segment: "trans",
+        segmentLabel: "วัยเปลี่ยนผ่าน/ใกล้เกษียณ",
+        capacityScore: 70,
+        roleDesc: "ฐานลูกค้าใหญ่ที่สุด เริ่มลดการใช้แรงงานหนัก ต้องพึ่งพาเครื่องจักรและแรงงานจ้างมากขึ้น",
+        strategyDesc: "บริการสินเชื่อเครื่องจักรกลลดแรงงาน + Gen AI ใช้งานผ่าน LINE ด้วยเสียง"
+      },
+      {
+        id: "age-7",
+        label: "61-70 ปี",
+        share: 18.24,
+        segment: "senior",
+        segmentLabel: "ผู้สูงอายุตอนต้น",
+        capacityScore: 48,
+        roleDesc: "กำลังกายลดลงชัดเจน ต้นทุนค่าจ้างแรงงานสูงขึ้น ทำให้รายได้สุทธิต่อไร่ถูกบีบ",
+        strategyDesc: "ปรับสู่พืชดูแลง่าย/เกษตรผสมผสาน + Voice AI สั่งงานด้วยเสียงภาษาถิ่น"
+      },
+      {
+        id: "age-8",
+        label: "71-80 ปี",
+        share: 11.99,
+        segment: "senior",
+        segmentLabel: "ผู้สูงอายุตอนกลาง",
+        capacityScore: 28,
+        roleDesc: "ทำกินเองได้จำกัด มักปล่อยเช่าที่ดินหรือให้ลูกหลานช่วยดูแล เสี่ยงต่อภาระหนี้ค้างชำระ",
+        strategyDesc: "วางแผนส่งต่อกิจการ (Succession) และปรับโครงสร้างหนี้ให้สอดคล้องกระแสเงินสด"
+      },
+      {
+        id: "age-9",
+        label: "80 ปีขึ้นไป",
+        share: 9.02,
+        segment: "senior",
+        segmentLabel: "ผู้สูงอายุตอนปลาย",
+        capacityScore: 12,
+        roleDesc: "พึ่งพารายได้จากเบี้ยยังชีพ เงินโอนจากบุตรหลาน หรือค่าเช่าที่ดินเป็นหลัก",
+        strategyDesc: "ผลิตภัณฑ์ออมทรัพย์/สวัสดิการผู้สูงอายุและการโอนกรรมสิทธิ์มรดกที่ดิน"
+      },
+      {
+        id: "age-10",
+        label: "ไม่ระบุอายุ",
+        share: 10.11,
+        segment: "unknown",
+        segmentLabel: "ข้อมูลไม่สมบูรณ์",
+        capacityScore: null,
+        roleDesc: "ฐานข้อมูลทะเบียนลูกค้ายังขาดวันเดือนปีเกิด ทำให้ประเมินศักยภาพรายบุคคลได้จำกัด",
+        strategyDesc: "ทำ Data Cleansing / e-KYC เพื่อจำแนกกลุ่มอายุและจับคู่บริการให้ตรงกลุ่ม"
+      }
+    ];
+
+    const KNOWN_AGE_TOTAL = customerAgeBrackets
+      .filter(d => d.segment !== "unknown")
+      .reduce((sum, d) => sum + d.share, 0); // 89.88%
+
+    function getEnrichedOccupations() {
+      const gdpBillionBaht = gdpTrillionBaht * 1000;
+      return baseOccupations.map(item => {
+        const annualIncomeBillion = (item.workersMillion * item.avgIncome * 12) / 1000;
+        const gdpSharePct = (annualIncomeBillion / gdpBillionBaht) * 100;
+        return {
+          ...item,
+          annualIncomeBillion,
+          gdpSharePct
+        };
+      });
+    }
+
+    const categoryColors = {
+      low: { fill: "rgba(225, 29, 72, 0.84)", stroke: "#be123c", hex: "#e11d48" },
+      mid: { fill: "rgba(217, 119, 6, 0.84)", stroke: "#b45309", hex: "#d97706" },
+      high: { fill: "rgba(5, 150, 105, 0.86)", stroke: "#047857", hex: "#059669" }
+    };
+
+    const ageSegmentColors = {
+      youth: { fill: "#38bdf8", stroke: "#0284c7", pill: "pill-youth" },
+      prime: { fill: "#0d9488", stroke: "#0f766e", pill: "pill-prime" },
+      trans: { fill: "#f97316", stroke: "#c2410c", pill: "pill-trans" },
+      senior: { fill: "#ef4444", stroke: "#b91c1c", pill: "pill-senior" },
+      unknown: { fill: "#94a3b8", stroke: "#475569", pill: "pill-unknown" }
+    };
+
+    const scatterSvg = document.getElementById("scatterChart");
+    const gdpBarSvg = document.getElementById("gdpBarChart");
+    const ageImpactSvg = document.getElementById("ageImpactChart");
+    const tooltip = document.getElementById("tooltip");
+
+    let activeView = "scatter";
+    let currentFilter = "all";
+    let ageDisplayMode = "raw"; // "raw" or "normalized"
+    let showCapacityCurve = true;
+    let showLabels = true;
+    let selectedId = null;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    // 1. SCATTER CHART
+    function renderScatterChart() {
+      const data = getEnrichedOccupations();
+      scatterSvg.innerHTML = "";
+
+      const width = 980;
+      const height = 540;
+      const margin = { top: 36, right: 70, bottom: 64, left: 86 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const xMax = 30;
+      const yMax = 45000;
+
+      const scaleX = val => margin.left + (val / xMax) * plotW;
+      const scaleY = val => margin.top + plotH - (val / yMax) * plotH;
+      const scaleR = workersMillion => 7 + Math.sqrt(workersMillion) * 6.2;
+
+      scatterSvg.appendChild(createSvgEl("rect", {
+        x: 0, y: 0, width, height, fill: "#ffffff"
+      }));
+
+      const avgY = scaleY(NATIONAL_AVG);
+      scatterSvg.appendChild(createSvgEl("rect", {
+        x: margin.left, y: margin.top, width: plotW, height: avgY - margin.top,
+        fill: "rgba(5, 150, 105, 0.03)"
+      }));
+      scatterSvg.appendChild(createSvgEl("rect", {
+        x: margin.left, y: avgY, width: plotW, height: margin.top + plotH - avgY,
+        fill: "rgba(225, 29, 72, 0.025)"
+      }));
+
+      for (let yVal = 0; yVal <= yMax; yVal += 5000) {
+        const y = scaleY(yVal);
+        scatterSvg.appendChild(createSvgEl("line", {
+          x1: margin.left, y1: y, x2: margin.left + plotW, y2: y,
+          stroke: yVal === 0 ? "#94a3b8" : "#e2e8f0",
+          "stroke-width": yVal === 0 ? 1.5 : 1
+        }));
+
+        const label = createSvgEl("text", {
+          x: margin.left - 12, y: y + 4,
+          "text-anchor": "end",
+          fill: "#475569",
+          "font-size": "12.5",
+          "font-family": "Sarabun, sans-serif"
+        });
+        label.textContent = yVal.toLocaleString("th-TH");
+        scatterSvg.appendChild(label);
+      }
+
+      for (let xVal = 0; xVal <= xMax; xVal += 5) {
+        const x = scaleX(xVal);
+        scatterSvg.appendChild(createSvgEl("line", {
+          x1: x, y1: margin.top, x2: x, y2: margin.top + plotH,
+          stroke: xVal === 0 ? "#94a3b8" : "#e2e8f0",
+          "stroke-width": xVal === 0 ? 1.5 : 1
+        }));
+
+        const label = createSvgEl("text", {
+          x: x, y: margin.top + plotH + 22,
+          "text-anchor": "middle",
+          fill: "#475569",
+          "font-size": "12.5",
+          "font-family": "Sarabun, sans-serif"
+        });
+        label.textContent = xVal + "%";
+        scatterSvg.appendChild(label);
+      }
+
+      const xTitle = createSvgEl("text", {
+        x: margin.left + plotW / 2,
+        y: height - 14,
+        "text-anchor": "middle",
+        fill: "#1e293b",
+        "font-size": "14",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      xTitle.textContent = "สัดส่วนประชากรผู้มีงานทำ (% ของกำลังแรงงานทั้งหมด)";
+      scatterSvg.appendChild(xTitle);
+
+      const yTitle = createSvgEl("text", {
+        x: -(margin.top + plotH / 2),
+        y: 22,
+        transform: "rotate(-90)",
+        "text-anchor": "middle",
+        fill: "#1e293b",
+        "font-size": "14",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      yTitle.textContent = "รายได้เฉลี่ยต่อเดือน (บาท/คน)";
+      scatterSvg.appendChild(yTitle);
+
+      scatterSvg.appendChild(createSvgEl("line", {
+        x1: margin.left, y1: avgY,
+        x2: margin.left + plotW, y2: avgY,
+        stroke: "#2563eb",
+        "stroke-width": 2,
+        "stroke-dasharray": "6,5"
+      }));
+
+      scatterSvg.appendChild(createSvgEl("rect", {
+        x: margin.left + plotW - 225,
+        y: avgY - 24,
+        width: 220,
+        height: 20,
+        rx: 4,
+        fill: "#eff6ff"
+      }));
+
+      const avgLabel = createSvgEl("text", {
+        x: margin.left + plotW - 10,
+        y: avgY - 10,
+        "text-anchor": "end",
+        fill: "#1d4ed8",
+        "font-size": "12",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      avgLabel.textContent = "ค่าเฉลี่ยทั้งประเทศ: 15,812 บาท/เดือน";
+      scatterSvg.appendChild(avgLabel);
+
+      const sorted = [...data].sort((a, b) => b.workersMillion - a.workersMillion);
+
+      sorted.forEach(item => {
+        const cx = scaleX(item.populationShare);
+        const cy = scaleY(item.avgIncome);
+        const r = scaleR(item.workersMillion);
+        const colors = categoryColors[item.category];
+        const isDimmed = currentFilter !== "all" && item.category !== currentFilter;
+
+        const g = createSvgEl("g", {
+          class: `bubble-group ${isDimmed ? "dimmed" : ""} ${selectedId === item.id ? "selected" : ""}`,
+          "data-id": item.id
+        });
+
+        const circle = createSvgEl("circle", {
+          cx, cy, r,
+          fill: colors.fill,
+          stroke: colors.stroke,
+          "stroke-width": 2,
+          class: "bubble-circle"
+        });
+        g.appendChild(circle);
+
+        if (r >= 17) {
+          const innerTxt = createSvgEl("text", {
+            x: cx, y: cy + 4,
+            "text-anchor": "middle",
+            fill: "#ffffff",
+            "font-size": "11.5",
+            "font-weight": "700",
+            "font-family": "Sarabun, sans-serif"
+          });
+          innerTxt.textContent = item.gdpSharePct.toFixed(1) + "% GDP";
+          g.appendChild(innerTxt);
+        }
+
+        if (showLabels) {
+          const labelX = cx + item.dx;
+          const labelY = cy + item.dy;
+
+          const nameTxt = createSvgEl("text", {
+            x: labelX,
+            y: labelY,
+            "text-anchor": item.anchor,
+            fill: "#0f172a",
+            "font-size": "12.5",
+            "font-weight": "700",
+            "font-family": "Sarabun, sans-serif"
+          });
+          nameTxt.textContent = item.shortName;
+          g.appendChild(nameTxt);
+
+          const subTxt = createSvgEl("text", {
+            x: labelX,
+            y: labelY + 15,
+            "text-anchor": item.anchor,
+            fill: "#475569",
+            "font-size": "11.5",
+            "font-family": "Sarabun, sans-serif"
+          });
+          subTxt.textContent = `${item.avgIncome.toLocaleString("th-TH")} บ. | ${item.gdpSharePct.toFixed(2)}% GDP`;
+          g.appendChild(subTxt);
+        }
+
+        g.addEventListener("mouseenter", e => showOccTooltip(e, item));
+        g.addEventListener("mousemove", e => moveTooltip(e));
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", () => {
+          selectedId = selectedId === item.id ? null : item.id;
+          renderAll();
+        });
+
+        scatterSvg.appendChild(g);
+      });
+    }
+
+    // 2. GDP BAR CHART
+    function renderGdpBarChart() {
+      const data = getEnrichedOccupations().sort((a, b) => b.gdpSharePct - a.gdpSharePct);
+      gdpBarSvg.innerHTML = "";
+
+      const width = 980;
+      const height = 540;
+      const margin = { top: 44, right: 170, bottom: 58, left: 235 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const xMax = 30;
+      const scaleX = val => margin.left + (val / xMax) * plotW;
+
+      gdpBarSvg.appendChild(createSvgEl("rect", {
+        x: 0, y: 0, width, height, fill: "#ffffff"
+      }));
+
+      for (let xVal = 0; xVal <= xMax; xVal += 5) {
+        const x = scaleX(xVal);
+        gdpBarSvg.appendChild(createSvgEl("line", {
+          x1: x, y1: margin.top, x2: x, y2: margin.top + plotH,
+          stroke: xVal === 0 ? "#94a3b8" : "#e2e8f0",
+          "stroke-width": xVal === 0 ? 1.5 : 1
+        }));
+
+        const label = createSvgEl("text", {
+          x: x, y: margin.top + plotH + 22,
+          "text-anchor": "middle",
+          fill: "#475569",
+          "font-size": "12.5",
+          "font-family": "Sarabun, sans-serif"
+        });
+        label.textContent = xVal + "%";
+        gdpBarSvg.appendChild(label);
+      }
+
+      const xTitle = createSvgEl("text", {
+        x: margin.left + plotW / 2,
+        y: height - 14,
+        "text-anchor": "middle",
+        fill: "#1e293b",
+        "font-size": "13.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      xTitle.textContent = "เปรียบเทียบสัดส่วนรายได้รวมต่อ GDP (%) กับ สัดส่วนประชากรผู้มีงานทำ (%)";
+      gdpBarSvg.appendChild(xTitle);
+
+      const topNote = createSvgEl("text", {
+        x: margin.left,
+        y: 22,
+        fill: "#4338ca",
+        "font-size": "13",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      topNote.textContent = `เรียงลำดับตามมูลค่ารายได้รวมต่อปีและสัดส่วนต่อ GDP ไทย (ฐาน GDP = ${gdpTrillionBaht.toFixed(2)} ล้านล้านบาท)`;
+      gdpBarSvg.appendChild(topNote);
+
+      const rowH = plotH / data.length;
+
+      data.forEach((item, idx) => {
+        const yTop = margin.top + idx * rowH;
+        const isDimmed = currentFilter !== "all" && item.category !== currentFilter;
+        const colors = categoryColors[item.category];
+
+        if (idx % 2 === 0) {
+          gdpBarSvg.appendChild(createSvgEl("rect", {
+            x: margin.left, y: yTop + 2, width: plotW, height: rowH - 4,
+            fill: "#f8fafc", rx: 4
+          }));
+        }
+
+        const g = createSvgEl("g", {
+          class: `bar-group ${isDimmed ? "dimmed" : ""}`,
+          "data-id": item.id
+        });
+
+        const yLabel = createSvgEl("text", {
+          x: margin.left - 12,
+          y: yTop + rowH / 2 + 4,
+          "text-anchor": "end",
+          fill: "#0f172a",
+          "font-size": "13",
+          "font-weight": "700",
+          "font-family": "Sarabun, sans-serif"
+        });
+        yLabel.textContent = item.shortName;
+        g.appendChild(yLabel);
+
+        const gdpBarW = Math.max(2, scaleX(item.gdpSharePct) - margin.left);
+        const gdpBarY = yTop + rowH * 0.18;
+        const gdpBarH = rowH * 0.32;
+
+        g.appendChild(createSvgEl("rect", {
+          x: margin.left,
+          y: gdpBarY,
+          width: gdpBarW,
+          height: gdpBarH,
+          rx: 4,
+          fill: "#4f46e5"
+        }));
+
+        const popBarW = Math.max(2, scaleX(item.populationShare) - margin.left);
+        const popBarY = yTop + rowH * 0.54;
+        const popBarH = rowH * 0.26;
+
+        g.appendChild(createSvgEl("rect", {
+          x: margin.left,
+          y: popBarY,
+          width: popBarW,
+          height: popBarH,
+          rx: 4,
+          fill: colors.fill
+        }));
+
+        if (showLabels) {
+          const gdpValTxt = createSvgEl("text", {
+            x: margin.left + Math.max(gdpBarW, popBarW) + 10,
+            y: gdpBarY + gdpBarH - 2,
+            fill: "#312e81",
+            "font-size": "12",
+            "font-weight": "700",
+            "font-family": "Sarabun, sans-serif"
+          });
+          gdpValTxt.textContent = `${item.gdpSharePct.toFixed(2)}% GDP (${item.annualIncomeBillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} พันล้าน บ.)`;
+          g.appendChild(gdpValTxt);
+
+          const popValTxt = createSvgEl("text", {
+            x: margin.left + Math.max(gdpBarW, popBarW) + 10,
+            y: popBarY + popBarH - 1,
+            fill: "#475569",
+            "font-size": "11",
+            "font-family": "Sarabun, sans-serif"
+          });
+          popValTxt.textContent = `แรงงาน ${item.populationShare.toFixed(1)}% (${item.workersMillion.toFixed(1)} ล้านคน)`;
+          g.appendChild(popValTxt);
+        }
+
+        g.addEventListener("mouseenter", e => showOccTooltip(e, item));
+        g.addEventListener("mousemove", e => moveTooltip(e));
+        g.addEventListener("mouseleave", hideTooltip);
+
+        gdpBarSvg.appendChild(g);
+      });
+    }
+
+    // 3. CUSTOMER AGE STRUCTURE & EARNING CAPACITY CHART
+    function renderAgeImpactChart() {
+      ageImpactSvg.innerHTML = "";
+
+      const width = 980;
+      const height = 540;
+      const margin = { top: 54, right: 82, bottom: 72, left: 74 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const items = ageDisplayMode === "raw"
+        ? customerAgeBrackets
+        : customerAgeBrackets.filter(d => d.segment !== "unknown");
+
+      const displayItems = items.map(d => {
+        const pct = ageDisplayMode === "raw"
+          ? d.share
+          : (d.share / KNOWN_AGE_TOTAL) * 100;
+        return { ...d, displayPct: pct };
+      });
+
+      const yMaxPct = ageDisplayMode === "raw" ? 22 : 25;
+      const scaleYLeft = pct => margin.top + plotH - (pct / yMaxPct) * plotH;
+      const scaleYRight = score => margin.top + plotH - (score / 100) * plotH;
+
+      ageImpactSvg.appendChild(createSvgEl("rect", {
+        x: 0, y: 0, width, height, fill: "#ffffff"
+      }));
+
+      // Shaded Senior Zone (61+ years old)
+      const seniorStartIdx = displayItems.findIndex(d => d.id === "age-7");
+      const seniorEndIdx = displayItems.findIndex(d => d.id === "age-9");
+      const colW = plotW / displayItems.length;
+
+      if (seniorStartIdx !== -1 && seniorEndIdx !== -1) {
+        const zoneX = margin.left + seniorStartIdx * colW;
+        const zoneW = (seniorEndIdx - seniorStartIdx + 1) * colW;
+        ageImpactSvg.appendChild(createSvgEl("rect", {
+          x: zoneX, y: margin.top, width: zoneW, height: plotH,
+          fill: "rgba(239, 68, 68, 0.05)"
+        }));
+        const seniorZoneLabel = createSvgEl("text", {
+          x: zoneX + zoneW / 2,
+          y: margin.top + 18,
+          "text-anchor": "middle",
+          fill: "#b91c1c",
+          "font-size": "12",
+          "font-weight": "700",
+          "font-family": "Sarabun, sans-serif"
+        });
+        const seniorTotal = ageDisplayMode === "raw" ? "39.25%" : "43.67%";
+        seniorZoneLabel.textContent = `กลุ่มสูงอายุ 61 ปีขึ้นไป (${seniorTotal})`;
+        ageImpactSvg.appendChild(seniorZoneLabel);
+      }
+
+      // Horizontal Grid & Left Axis (%)
+      const stepPct = 5;
+      for (let p = 0; p <= yMaxPct; p += stepPct) {
+        const y = scaleYLeft(p);
+        ageImpactSvg.appendChild(createSvgEl("line", {
+          x1: margin.left, y1: y, x2: margin.left + plotW, y2: y,
+          stroke: p === 0 ? "#94a3b8" : "#e2e8f0",
+          "stroke-width": p === 0 ? 1.5 : 1
+        }));
+
+        const lbl = createSvgEl("text", {
+          x: margin.left - 10, y: y + 4,
+          "text-anchor": "end",
+          fill: "#475569",
+          "font-size": "12",
+          "font-family": "Sarabun, sans-serif"
+        });
+        lbl.textContent = p + "%";
+        ageImpactSvg.appendChild(lbl);
+      }
+
+      // Right Axis (Capacity Score 0-100)
+      if (showCapacityCurve) {
+        for (let s = 0; s <= 100; s += 25) {
+          const y = scaleYRight(s);
+          const rLbl = createSvgEl("text", {
+            x: margin.left + plotW + 10, y: y + 4,
+            "text-anchor": "start",
+            fill: "#4338ca",
+            "font-size": "11.5",
+            "font-family": "Sarabun, sans-serif"
+          });
+          rLbl.textContent = s;
+          ageImpactSvg.appendChild(rLbl);
+        }
+
+        const rTitle = createSvgEl("text", {
+          x: margin.top + plotH / 2,
+          y: -(width - 20),
+          transform: "rotate(90)",
+          "text-anchor": "middle",
+          fill: "#4338ca",
+          "font-size": "13",
+          "font-weight": "700",
+          "font-family": "Sarabun, sans-serif"
+        });
+        rTitle.textContent = "ดัชนีศักยภาพการทำกินและหารายได้ (0–100)";
+        ageImpactSvg.appendChild(rTitle);
+      }
+
+      // Left Axis Title
+      const lTitle = createSvgEl("text", {
+        x: -(margin.top + plotH / 2),
+        y: 22,
+        transform: "rotate(-90)",
+        "text-anchor": "middle",
+        fill: "#1e293b",
+        "font-size": "13.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      lTitle.textContent = "สัดส่วนจำนวนลูกค้าตามช่วงอายุ (%)";
+      ageImpactSvg.appendChild(lTitle);
+
+      // Top Chart Header & Average Age 61 Badge inside SVG
+      const headerTxt = createSvgEl("text", {
+        x: margin.left,
+        y: 26,
+        fill: "#0f172a",
+        "font-size": "14.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      headerTxt.textContent = ageDisplayMode === "raw"
+        ? "สัดส่วนจำนวนลูกค้าตามช่วงอายุ (ฐานข้อมูลทั้งหมด 100%)"
+        : "สัดส่วนจำนวนลูกค้าตามช่วงอายุ (ปรับฐานเฉพาะผู้ระบุอายุชัดเจน 89.88% → 100%)";
+      ageImpactSvg.appendChild(headerTxt);
+
+      // Average Age Badge inside SVG
+      ageImpactSvg.appendChild(createSvgEl("rect", {
+        x: margin.left + plotW - 165,
+        y: 8,
+        width: 165,
+        height: 28,
+        rx: 14,
+        fill: "#fef2f2",
+        stroke: "#fca5a5"
+      }));
+      const avgAgeTxt = createSvgEl("text", {
+        x: margin.left + plotW - 82.5,
+        y: 26,
+        "text-anchor": "middle",
+        fill: "#b91c1c",
+        "font-size": "13",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      avgAgeTxt.textContent = "อายุเฉลี่ยลูกค้า : 61 ปี";
+      ageImpactSvg.appendChild(avgAgeTxt);
+
+      // Draw Bars
+      const curvePoints = [];
+
+      displayItems.forEach((item, idx) => {
+        const xCenter = margin.left + (idx + 0.5) * colW;
+        const barW = Math.min(54, colW * 0.62);
+        const barX = xCenter - barW / 2;
+        const barY = scaleYLeft(item.displayPct);
+        const barH = margin.top + plotH - barY;
+        const colors = ageSegmentColors[item.segment];
+
+        const g = createSvgEl("g", { class: "age-bar-group" });
+
+        g.appendChild(createSvgEl("rect", {
+          x: barX,
+          y: barY,
+          width: barW,
+          height: Math.max(2, barH),
+          rx: 5,
+          fill: colors.fill,
+          stroke: colors.stroke,
+          "stroke-width": 1.2,
+          class: "age-main-bar"
+        }));
+
+        // X-axis bracket label
+        const xLbl = createSvgEl("text", {
+          x: xCenter,
+          y: margin.top + plotH + 20,
+          "text-anchor": "middle",
+          fill: "#1e293b",
+          "font-size": "12",
+          "font-weight": "600",
+          "font-family": "Sarabun, sans-serif"
+        });
+        xLbl.textContent = item.label;
+        g.appendChild(xLbl);
+
+        if (showLabels) {
+          const valLbl = createSvgEl("text", {
+            x: xCenter,
+            y: barY - 7,
+            "text-anchor": "middle",
+            fill: "#0f172a",
+            "font-size": "12",
+            "font-weight": "700",
+            "font-family": "Sarabun, sans-serif"
+          });
+          valLbl.textContent = item.displayPct.toFixed(2) + "%";
+          g.appendChild(valLbl);
+        }
+
+        if (item.capacityScore !== null) {
+          curvePoints.push({
+            x: xCenter,
+            y: scaleYRight(item.capacityScore),
+            score: item.capacityScore,
+            label: item.label
+          });
+        }
+
+        g.addEventListener("mouseenter", e => showAgeTooltip(e, item));
+        g.addEventListener("mousemove", e => moveTooltip(e));
+        g.addEventListener("mouseleave", hideTooltip);
+
+        ageImpactSvg.appendChild(g);
+      });
+
+      // Vertical Marker Line for Average Age = 61 Years (between 51-60 and 61-70)
+      const idx61 = displayItems.findIndex(d => d.id === "age-7");
+      if (idx61 !== -1) {
+        const lineX = margin.left + idx61 * colW;
+        ageImpactSvg.appendChild(createSvgEl("line", {
+          x1: lineX, y1: margin.top + 24,
+          x2: lineX, y2: margin.top + plotH,
+          stroke: "#b91c1c",
+          "stroke-width": 2,
+          "stroke-dasharray": "5,4"
+        }));
+      }
+
+      // Draw Earning & Physical Productivity Potential Overlay Curve
+      if (showCapacityCurve && curvePoints.length > 1) {
+        let pathD = `M ${curvePoints[0].x} ${curvePoints[0].y}`;
+        for (let i = 1; i < curvePoints.length; i++) {
+          const prev = curvePoints[i - 1];
+          const curr = curvePoints[i];
+          const midX = (prev.x + curr.x) / 2;
+          pathD += ` C ${midX} ${prev.y}, ${midX} ${curr.y}, ${curr.x} ${curr.y}`;
+        }
+
+        ageImpactSvg.appendChild(createSvgEl("path", {
+          d: pathD,
+          fill: "none",
+          stroke: "#4338ca",
+          "stroke-width": 3,
+          "stroke-linecap": "round"
+        }));
+
+        curvePoints.forEach((pt, i) => {
+          ageImpactSvg.appendChild(createSvgEl("circle", {
+            cx: pt.x, cy: pt.y, r: 5,
+            fill: "#ffffff",
+            stroke: "#4338ca",
+            "stroke-width": 2.5
+          }));
+
+          if (showLabels && (i === 3 || i === 5 || i === 6 || i === 8)) {
+            const scoreBadge = createSvgEl("text", {
+              x: pt.x,
+              y: pt.y - 10,
+              "text-anchor": "middle",
+              fill: "#312e81",
+              "font-size": "11",
+              "font-weight": "700",
+              "font-family": "Sarabun, sans-serif"
+            });
+            scoreBadge.textContent = `ศักยภาพ ${pt.score}`;
+            ageImpactSvg.appendChild(scoreBadge);
+          }
+        });
+      }
+
+      // Bottom Axis Title
+      const xAxisTitle = createSvgEl("text", {
+        x: margin.left + plotW / 2,
+        y: height - 16,
+        "text-anchor": "middle",
+        fill: "#1e293b",
+        "font-size": "13.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      xAxisTitle.textContent = "ช่วงอายุลูกค้าเกษตรกร (เปรียบเทียบสัดส่วนประชากรกับการลดลงของศักยภาพแรงงานหลังอายุ 50 ปี)";
+      ageImpactSvg.appendChild(xAxisTitle);
+    }
+
+    function renderLegend() {
+      const legendItems = document.getElementById("legendItems");
+      const legendNote = document.getElementById("legendNote");
+
+      if (activeView === "scatter") {
+        legendItems.innerHTML = `
+          <span class="legend-item"><span class="dot" style="background: var(--color-low);"></span> รายได้ต่ำกว่าค่าเฉลี่ย</span>
+          <span class="legend-item"><span class="dot" style="background: var(--color-mid);"></span> รายได้ใกล้เคียงค่าเฉลี่ย</span>
+          <span class="legend-item"><span class="dot" style="background: var(--color-high);"></span> รายได้สูงกว่าค่าเฉลี่ย</span>
+          <span class="legend-item">
+            <svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/></svg>
+            ค่าเฉลี่ยทั้งประเทศ (15,812 บ./เดือน)
+          </span>
+        `;
+        legendNote.textContent = "* ขนาดวงกลมแปรผันตามจำนวนแรงงาน (ล้านคน) และแสดงสัดส่วนรายได้รวมต่อ GDP (%)";
+      } else if (activeView === "gdpBar") {
+        legendItems.innerHTML = `
+          <span class="legend-item"><span style="width:14px;height:10px;border-radius:3px;background:#4f46e5;display:inline-block;"></span> <strong>แถบบน (สีน้ำเงินม่วง):</strong> สัดส่วนรายได้รวมทั้งกลุ่มต่อ GDP (%)</span>
+          <span class="legend-item"><span style="width:14px;height:10px;border-radius:3px;background:#64748b;display:inline-block;"></span> <strong>แถบล่าง (แยกสีตามระดับรายได้):</strong> สัดส่วนประชากรผู้มีงานทำ (%)</span>
+        `;
+        legendNote.textContent = "* แสดงให้เห็นช่องว่างระหว่างสัดส่วนจำนวนคนทำงานกับมูลค่ารายได้ที่สร้างได้เทียบกับ GDP";
+      } else {
+        legendItems.innerHTML = `
+          <span class="legend-item"><span class="dot" style="background: #38bdf8;"></span> เยาวชน (1–20 ปี)</span>
+          <span class="legend-item"><span class="dot" style="background: #0d9488;"></span> วัยแรงงานหลัก (21–50 ปี)</span>
+          <span class="legend-item"><span class="dot" style="background: #f97316;"></span> วัยเปลี่ยนผ่าน (51–60 ปี)</span>
+          <span class="legend-item"><span class="dot" style="background: #ef4444;"></span> ผู้สูงอายุ (61 ปีขึ้นไป)</span>
+          <span class="legend-item">
+            <svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#4338ca" stroke-width="3"/></svg>
+            ดัชนีศักยภาพทำกินและหารายได้
+          </span>
+        `;
+        legendNote.textContent = "* อายุเฉลี่ย 61 ปี สะท้อนว่าฐานเกษตรกรส่วนใหญ่เลยจุดพีคของกำลังแรงงานไปแล้ว";
+      }
+    }
+
+    function renderSummaryCards() {
+      const grid = document.getElementById("summaryGrid");
+
+      if (activeView === "ageChart") {
+        grid.innerHTML = `
+          <div class="stat-box age-highlight">
+            <div class="label">อายุเฉลี่ยลูกค้าเกษตรกร</div>
+            <div class="value" style="color: #b91c1c;">61 ปี (สังคมสูงวัยเต็มรูปแบบ)</div>
+            <div class="sub-value" style="color: #c2410c;">57.73% มีอายุเกิน 50 ปี</div>
+            <div class="desc">หากนับเฉพาะผู้ระบุอายุชัดเจน กลุ่ม 51+ ปี สูงถึง 64.23%</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">กลุ่มผู้สูงอายุ (61 ปีขึ้นไป)</div>
+            <div class="value" style="color: #dc2626;">39.25% (43.67% ปรับฐาน)</div>
+            <div class="sub-value" style="color: #475569;">~4.28 – 4.76 ล้านคน (เทียบฐานเกษตร 10.9 ล้าน)</div>
+            <div class="desc">กำลังกายลดลง ต้องจ้างแรงงาน/เช่าเครื่องจักร บีบกำไรสุทธิต่อไร่</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">วัยแรงงานหลัก (21–50 ปี)</div>
+            <div class="value" style="color: #0d9488;">28.81% (32.05% ปรับฐาน)</div>
+            <div class="sub-value" style="color: #0f766e;">วัยรุ่นใหม่ 21–40 ปี มีเพียง 15.05%</div>
+            <div class="desc">เป็นกลุ่มศักยภาพสูงสุดในการลงแรงและเป็นตัวแทนดิจิทัลให้ครอบครัว</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">กลุ่มไม่ระบุอายุในทะเบียน</div>
+            <div class="value" style="color: #475569;">10.11%</div>
+            <div class="sub-value" style="color: #4f46e5;">โอกาสทำ Data Cleansing &amp; e-KYC</div>
+            <div class="desc">การปรับปรุงข้อมูลอายุช่วยให้เสนอสินเชื่อและเครื่องมือ Gen AI ได้แม่นยำ</div>
+          </div>
+        `;
+        return;
+      }
+
+      const data = getEnrichedOccupations();
+      const sumGroup = cat => data.filter(d => d.category === cat).reduce((acc, cur) => {
+        acc.pop += cur.populationShare;
+        acc.workers += cur.workersMillion;
+        acc.billion += cur.annualIncomeBillion;
+        acc.gdp += cur.gdpSharePct;
+        return acc;
+      }, { pop: 0, workers: 0, billion: 0, gdp: 0 });
+
+      const low = sumGroup("low");
+      const mid = sumGroup("mid");
+      const high = sumGroup("high");
+      const totalBillion = low.billion + mid.billion + high.billion;
+      const totalGdpPct = low.gdp + mid.gdp + high.gdp;
+
+      grid.innerHTML = `
+        <div class="stat-box gdp-highlight">
+          <div class="label">รายได้ส่วนบุคคลรวมทั้ง 9 กลุ่มอาชีพ</div>
+          <div class="value" style="color: var(--color-gdp);">${(totalBillion / 1000).toFixed(2)} ล้านล้านบาท/ปี</div>
+          <div class="sub-value">คิดเป็น ${totalGdpPct.toFixed(2)}% ของ GDP ไทย</div>
+          <div class="desc">จากแรงงานรวม 39.8 ล้านคน (ที่เหลือ ~${(100 - totalGdpPct).toFixed(1)}% คือกำไรนิติบุคคล/ทุน/ภาษี)</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">ฐานแรงงานรายได้ต่ำกว่าค่าเฉลี่ย (3 กลุ่ม)</div>
+          <div class="value" style="color: var(--color-low);">${low.pop.toFixed(1)}% (${low.workers.toFixed(1)} ล้านคน)</div>
+          <div class="sub-value">${(low.billion / 1000).toFixed(2)} ล้านล้านบาท/ปี (${low.gdp.toFixed(2)}% ของ GDP)</div>
+          <div class="desc">เฉพาะเกษตรกร 10.9 ล้านคน คิดเป็น ${data[0].gdpSharePct.toFixed(2)}% ของ GDP</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">กลุ่มรายได้ใกล้เคียงค่าเฉลี่ย (4 กลุ่ม)</div>
+          <div class="value" style="color: var(--color-mid);">${mid.pop.toFixed(1)}% (${mid.workers.toFixed(1)} ล้านคน)</div>
+          <div class="sub-value">${(mid.billion / 1000).toFixed(2)} ล้านล้านบาท/ปี (${mid.gdp.toFixed(2)}% ของ GDP)</div>
+          <div class="desc">ช่างฝีมือ พนักงานโรงงาน เสมียนสำนักงาน และอื่น ๆ</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">กลุ่มทักษะสูงและผู้บริหาร (2 กลุ่ม)</div>
+          <div class="value" style="color: var(--color-high);">${high.pop.toFixed(1)}% (${high.workers.toFixed(1)} ล้านคน)</div>
+          <div class="sub-value">${(high.billion / 1000).toFixed(2)} ล้านล้านบาท/ปี (${high.gdp.toFixed(2)}% ของ GDP)</div>
+          <div class="desc">คนทำงานเพียง 14.3% แต่สร้างฐานรายได้ถึง ${high.gdp.toFixed(2)}% ของ GDP</div>
+        </div>
+      `;
+
+      document.getElementById("noteTotalGdpPct").textContent = totalGdpPct.toFixed(2) + "%";
+      document.getElementById("noteAgriGdpPct").textContent = data[0].gdpSharePct.toFixed(2) + "% ของ GDP";
+    }
+
+    function renderOccTable() {
+      const data = getEnrichedOccupations();
+      const tbody = document.getElementById("dataTableBody");
+      const tfoot = document.getElementById("dataTableFoot");
+
+      document.getElementById("tableSubtitle").textContent =
+        `คำนวณบนฐานผลิตภัณฑ์มวลรวมในประเทศ (GDP ราคาประจำปี) เท่ากับ ${gdpTrillionBaht.toFixed(2)} ล้านล้านบาท (${(gdpTrillionBaht * 1000).toLocaleString("th-TH")} พันล้านบาท)`;
+
+      let totalPop = 0;
+      let totalWorkers = 0;
+      let totalAnnualBillion = 0;
+      let totalGdpPct = 0;
+
+      tbody.innerHTML = data.map(item => {
+        totalPop += item.populationShare;
+        totalWorkers += item.workersMillion;
+        totalAnnualBillion += item.annualIncomeBillion;
+        totalGdpPct += item.gdpSharePct;
+
+        const diffPct = (((item.avgIncome - NATIONAL_AVG) / NATIONAL_AVG) * 100).toFixed(0);
+        const diffText = diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`;
+        const pillClass = item.category === "low" ? "pill-low" : item.category === "mid" ? "pill-mid" : "pill-high";
+        const barWidthPct = Math.min(100, (item.gdpSharePct / 8.5) * 100);
+
+        return `
+          <tr>
+            <td><strong>${item.fullName}</strong></td>
+            <td class="num">${item.populationShare.toFixed(1)}%</td>
+            <td class="num">${item.workersMillion.toFixed(1)}</td>
+            <td class="num"><strong>${item.avgIncome.toLocaleString("th-TH")}</strong></td>
+            <td class="num">${diffText}</td>
+            <td class="num"><strong>${item.annualIncomeBillion.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></td>
+            <td class="num gdp-cell">
+              <div class="gdp-bar-wrap">
+                <span><strong>${item.gdpSharePct.toFixed(2)}%</strong></span>
+                <div class="gdp-bar-bg">
+                  <div class="gdp-bar-fill" style="width: ${barWidthPct}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="pill ${pillClass}">${item.categoryLabel}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      tfoot.innerHTML = `
+        <tr>
+          <td>รวมทั้งหมด (9 กลุ่มอาชีพหลัก)</td>
+          <td class="num">${totalPop.toFixed(1)}%</td>
+          <td class="num">${totalWorkers.toFixed(1)}</td>
+          <td class="num">เฉลี่ย ${NATIONAL_AVG.toLocaleString("th-TH")}</td>
+          <td class="num">0%</td>
+          <td class="num">${totalAnnualBillion.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td class="num" style="color: var(--color-gdp);">${totalGdpPct.toFixed(2)}% ของ GDP</td>
+          <td>รวมทั้งประเทศ</td>
+        </tr>
+      `;
+    }
+
+    function renderAgeTable() {
+      const tbody = document.getElementById("ageTableBody");
+      const tfoot = document.getElementById("ageTableFoot");
+
+      tbody.innerHTML = customerAgeBrackets.map(item => {
+        const normPct = item.segment === "unknown"
+          ? "-"
+          : ((item.share / KNOWN_AGE_TOTAL) * 100).toFixed(2) + "%";
+        const estWorkersMillion = (item.share / 100) * TOTAL_AGRI_WORKERS_MILLION;
+        const colors = ageSegmentColors[item.segment];
+        const scoreDisplay = item.capacityScore !== null
+          ? `<div class="gdp-bar-wrap">
+               <span><strong>${item.capacityScore}</strong>/100</span>
+               <div class="gdp-bar-bg">
+                 <div class="gdp-bar-fill" style="width: ${item.capacityScore}%; background: ${colors.fill};"></div>
+               </div>
+             </div>`
+          : `<span style="color:#94a3b8;">รอระบุอายุ</span>`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${item.label}</strong>
+              <div style="margin-top:2px;"><span class="pill ${colors.pill}">${item.segmentLabel}</span></div>
+            </td>
+            <td class="num"><strong>${item.share.toFixed(2)}%</strong></td>
+            <td class="num">${normPct}</td>
+            <td class="num">~${estWorkersMillion.toFixed(2)} ล้านคน</td>
+            <td class="num gdp-cell">${scoreDisplay}</td>
+            <td style="min-width: 230px;">${item.roleDesc}</td>
+            <td style="min-width: 230px;">${item.strategyDesc}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tfoot.innerHTML = `
+        <tr>
+          <td>รวมทั้งหมด (อายุเฉลี่ย 61 ปี)</td>
+          <td class="num">99.99%</td>
+          <td class="num">100.00%</td>
+          <td class="num">10.90 ล้านคน</td>
+          <td class="num">เฉลี่ย ~60/100</td>
+          <td colspan="2">กลุ่มอายุ 51 ปีขึ้นไปคิดเป็น 57.73% ของทั้งหมด (หรือ 64.23% ของกลุ่มที่ระบุอายุชัดเจน)</td>
+        </tr>
+      `;
+    }
+
+    function showOccTooltip(e, item) {
+      const diffPct = (((item.avgIncome - NATIONAL_AVG) / NATIONAL_AVG) * 100).toFixed(1);
+      const diffSign = diffPct > 0 ? "+" : "";
+      const diffColor = item.avgIncome >= NATIONAL_AVG ? "#34d399" : "#fb7185";
+      const ratioGdpToPop = (item.gdpSharePct / item.populationShare).toFixed(2);
+
+      tooltip.innerHTML = `
+        <div class="tooltip-title">${item.fullName}</div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">สัดส่วนประชากรผู้มีงานทำ:</span>
+          <span class="tooltip-val">${item.populationShare.toFixed(1)}% (~${item.workersMillion.toFixed(1)} ล้านคน)</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">รายได้เฉลี่ยต่อเดือน:</span>
+          <span class="tooltip-val">${item.avgIncome.toLocaleString("th-TH")} บาท</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">เทียบค่าเฉลี่ยทั้งประเทศ:</span>
+          <span class="tooltip-val" style="color: ${diffColor};">${diffSign}${diffPct}%</span>
+        </div>
+        <div class="tooltip-divider"></div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">รายได้รวมทั้งกลุ่มต่อปี:</span>
+          <span class="tooltip-val" style="color: #a5b4fc;">${item.annualIncomeBillion.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} พันล้านบาท</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">สัดส่วนต่อ GDP ไทย (${gdpTrillionBaht.toFixed(2)} ลล.):</span>
+          <span class="tooltip-val" style="color: #818cf8;">${item.gdpSharePct.toFixed(2)}% ของ GDP</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">สัดส่วน (% GDP ต่อ % แรงงาน):</span>
+          <span class="tooltip-val">${ratioGdpToPop} เท่า</span>
+        </div>
+      `;
+      tooltip.classList.add("visible");
+      moveTooltip(e);
+    }
+
+    function showAgeTooltip(e, item) {
+      const normPct = item.segment === "unknown"
+        ? "ไม่รวมในฐานระบุอายุ"
+        : ((item.share / KNOWN_AGE_TOTAL) * 100).toFixed(2) + "%";
+      const estWorkers = ((item.share / 100) * TOTAL_AGRI_WORKERS_MILLION).toFixed(2);
+
+      tooltip.innerHTML = `
+        <div class="tooltip-title">ช่วงอายุ ${item.label} (${item.segmentLabel})</div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">สัดส่วนตามข้อมูลลูกค้า:</span>
+          <span class="tooltip-val">${item.share.toFixed(2)}%</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">สัดส่วนเมื่อตัดไม่ระบุอายุออก:</span>
+          <span class="tooltip-val">${normPct}</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">เทียบฐานแรงงานเกษตร (10.9 ล้าน):</span>
+          <span class="tooltip-val">~${estWorkers} ล้านคน</span>
+        </div>
+        <div class="tooltip-row">
+          <span class="tooltip-label">ดัชนีศักยภาพทำกินและหารายได้:</span>
+          <span class="tooltip-val" style="color: #a5b4fc;">${item.capacityScore !== null ? item.capacityScore + " / 100" : "N/A"}</span>
+        </div>
+        <div class="tooltip-divider"></div>
+        <div class="tooltip-note"><strong>ผลกระทบ:</strong> ${item.roleDesc}</div>
+        <div class="tooltip-note" style="color: #6ee7b7;"><strong>กลยุทธ์:</strong> ${item.strategyDesc}</div>
+      `;
+      tooltip.classList.add("visible");
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const pad = 14;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 10) {
+        x = e.clientX - rect.width - pad;
+      }
+      if (y + rect.height > window.innerHeight - 10) {
+        y = e.clientY - rect.height - pad;
+      }
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove("visible");
+    }
+
+    function updateControlsVisibility() {
+      const occFilterGroup = document.getElementById("occFilterGroup");
+      const ageControlGroup = document.getElementById("ageControlGroup");
+      const toggleCapacityCurveBtn = document.getElementById("toggleCapacityCurveBtn");
+
+      if (activeView === "ageChart") {
+        occFilterGroup.classList.add("hidden");
+        ageControlGroup.classList.remove("hidden");
+        toggleCapacityCurveBtn.classList.remove("hidden");
+      } else {
+        occFilterGroup.classList.remove("hidden");
+        ageControlGroup.classList.add("hidden");
+        toggleCapacityCurveBtn.classList.add("hidden");
+      }
+    }
+
+    function renderAll() {
+      renderScatterChart();
+      renderGdpBarChart();
+      renderAgeImpactChart();
+      renderLegend();
+      renderSummaryCards();
+      renderOccTable();
+      renderAgeTable();
+      updateControlsVisibility();
+    }
+
+    // View Tabs
+    document.querySelectorAll(".view-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeView = tab.dataset.view;
+
+        scatterSvg.classList.toggle("hidden", activeView !== "scatter");
+        gdpBarSvg.classList.toggle("hidden", activeView !== "gdpBar");
+        ageImpactSvg.classList.toggle("hidden", activeView !== "ageChart");
+
+        updateControlsVisibility();
+        renderLegend();
+        renderSummaryCards();
+      });
+    });
+
+    // GDP Baseline Selector
+    document.getElementById("gdpBaseSelect").addEventListener("change", e => {
+      gdpTrillionBaht = parseFloat(e.target.value);
+      renderAll();
+    });
+
+    // Occupation Filter Buttons
+    document.querySelectorAll("#occFilterGroup .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#occFilterGroup .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // Age Display Mode Buttons
+    document.querySelectorAll("#ageControlGroup .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ageControlGroup .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ageDisplayMode = btn.dataset.ageMode;
+        renderAgeImpactChart();
+      });
+    });
+
+    // Toggle Capacity Curve
+    document.getElementById("toggleCapacityCurveBtn").addEventListener("click", function () {
+      showCapacityCurve = !showCapacityCurve;
+      this.classList.toggle("active-toggle", showCapacityCurve);
+      renderAgeImpactChart();
+    });
+
+    // Toggle Labels
+    document.getElementById("toggleLabelsBtn").addEventListener("click", () => {
+      showLabels = !showLabels;
+      renderAll();
+    });
+
+    // Export Active Chart as PNG
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const targetSvg = activeView === "scatter"
+        ? scatterSvg
+        : activeView === "gdpBar"
+          ? gdpBarSvg
+          : ageImpactSvg;
+
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(targetSvg);
+      const canvas = document.createElement("canvas");
+      canvas.width = 980 * 2;
+      canvas.height = 540 * 2;
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = () => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = activeView === "scatter"
+          ? "thailand-occupation-income-gdp-scatter.png"
+          : activeView === "gdpBar"
+            ? "thailand-occupation-income-gdp-bar.png"
+            : "thailand-farmer-age-earning-capacity.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.src = url;
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

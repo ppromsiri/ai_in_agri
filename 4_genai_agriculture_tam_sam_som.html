@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAM – SAM – SOM: การนำ Generative AI ไปใช้ในภาคการเกษตรไทย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f4f7f6;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+
+      /* Agri-Tech + Silicon Valley Palette */
+      --tam-color: #0f766e;      /* Deep Teal */
+      --tam-light: #ccfbf1;
+      --tam-bg: #f0fdfa;
+
+      --sam-color: #16a34a;      /* Vibrant Agri Green */
+      --sam-light: #bbf7d0;
+      --sam-bg: #f0fdf4;
+
+      --som-color: #d97706;      /* Harvest Gold / Amber */
+      --som-light: #fde68a;
+      --som-bg: #fffbeb;
+
+      --sv-blue: #1d4ed8;
+      --sv-bg: #eff6ff;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 32px 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.18) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .hero-title h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .hero-title p {
+      font-size: 1rem;
+      color: #d1fae5;
+      max-width: 780px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-hero:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sv-bg);
+      color: var(--sv-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Origin Grid: Silicon Valley, Stanford, UC Berkeley */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .origin-box {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: #fafafa;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .origin-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+    }
+
+    .origin-step {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .step-sv { background: #dbeafe; color: #1e40af; }
+    .step-stanford { background: #fee2e2; color: #991b1b; }
+    .step-berkeley { background: #fef3c7; color: #92400e; }
+
+    .origin-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .origin-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .origin-takeaway {
+      font-size: 0.83rem;
+      background: #ffffff;
+      border-left: 3px solid #94a3b8;
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+      color: var(--text-primary);
+    }
+
+    .origin-box.sv .origin-takeaway { border-left-color: #2563eb; }
+    .origin-box.stanford .origin-takeaway { border-left-color: #dc2626; }
+    .origin-box.berkeley .origin-takeaway { border-left-color: #d97706; }
+
+    /* Main Interactive Visual Grid */
+    .visual-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .visual-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+    }
+
+    svg#tamSamSomSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .ring-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .ring-group:hover .ring-circle {
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.14));
+    }
+
+    /* Tier Detail Cards on Right */
+    .tier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tier-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tier-card.tam {
+      background: var(--tam-bg);
+      border-color: #99f6e4;
+    }
+    .tier-card.tam.active, .tier-card.tam:hover {
+      border-color: var(--tam-color);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+    }
+
+    .tier-card.sam {
+      background: var(--sam-bg);
+      border-color: #86efac;
+    }
+    .tier-card.sam.active, .tier-card.sam:hover {
+      border-color: var(--sam-color);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.12);
+    }
+
+    .tier-card.som {
+      background: var(--som-bg);
+      border-color: #fcd34d;
+    }
+    .tier-card.som.active, .tier-card.som:hover {
+      border-color: var(--som-color);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.14);
+    }
+
+    .tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tier-badge {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: #ffffff;
+    }
+
+    .tam .tier-badge { background: var(--tam-color); }
+    .sam .tier-badge { background: var(--sam-color); }
+    .som .tier-badge { background: var(--som-color); }
+
+    .tier-method {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tier-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+    }
+
+    .metric-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .metric-item strong {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tier-desc {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Bottom-Up Simulator */
+    .simulator-panel {
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .sim-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sim-title h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sim-reset {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sim-reset:hover {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .slider-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .slider-val {
+      color: var(--tam-color);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tam-color);
+      cursor: pointer;
+    }
+
+    .slider-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Gen AI Use Cases & GTM Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .matrix-card {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .matrix-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .matrix-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .matrix-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .matrix-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--tam-color);
+    }
+
+    .callout-banner {
+      margin-top: 18px;
+      background: linear-gradient(90deg, #fffbeb 0%, #f0fdf4 100%);
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 22px 18px; }
+      .hero-title h1 { font-size: 1.32rem; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero-card">
+      <div class="hero-kicker">
+        <span>AgriTech Strategy &amp; Market Sizing Framework</span>
+        <span>•</span>
+        <span>Silicon Valley × Stanford × UC Berkeley</span>
+      </div>
+      <div class="hero-header-row">
+        <div class="hero-title">
+          <h1>TAM – SAM – SOM สำหรับการนำ Generative AI สู่ภาคการเกษตรไทย</h1>
+          <p>วิเคราะห์ขนาดตลาดและกลยุทธ์การเข้าถึงกลุ่มเป้าหมายเกษตรกรไทย 8.0 ล้านครัวเรือน (แรงงาน 10.9 ล้านคน) ด้วยกรอบคิดมาตรฐานจากระบบนิเวศสตาร์ทอัพ Silicon Valley, Stanford University และ UC Berkeley</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-hero" id="exportPngBtn">บันทึกภาพแผนภูมิ (PNG)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: ORIGIN IN SILICON VALLEY, STANFORD & UC BERKELEY -->
+    <div class="card">
+      <div class="section-header">
+        <h2>1. ที่มาที่ไปของ TAM – SAM – SOM: จาก Silicon Valley สู่ Stanford และ UC Berkeley</h2>
+        <span class="section-tag">รากฐานแนวคิด Venture Capital &amp; Lean Startup</span>
+      </div>
+
+      <div class="origin-grid">
+        <div class="origin-box sv">
+          <span class="origin-step step-sv">1. Silicon Valley (Sand Hill Road)</span>
+          <h3>จุดกำเนิดเพื่อคัดกรอง "ตลาดขายฝัน" ของ VC</h3>
+          <p>ในทศวรรษ 1980s–2000s กองทุนร่วมลงทุน (VC) บนถนน Sand Hill Road อย่าง <strong>Sequoia Capital</strong> และ <strong>Kleiner Perkins</strong> พบปัญหาว่าสตาร์ทอัพมักอ้างตัวเลขตลาดรวมขนาดมหึมา (เช่น "ถ้าเข้าถึงเกษตรกรไทยได้แค่ 1% ก็รวยแล้ว") แต่กลับล้มเหลวในการหาลูกค้าจริง จึงเกิดกรอบ <strong>TAM – SAM – SOM</strong> เพื่อแยก <em>ศักยภาพระยะยาว</em> ออกจาก <em>ยอดขายที่ทำได้จริงระยะสั้น</em></p>
+          <div class="origin-takeaway">
+            <strong>แก่นสำคัญ:</strong> นักลงทุนไม่ได้ให้เงินกับ TAM ที่ใหญ่ที่สุด แต่ลงทุนกับทีมที่พิสูจน์เส้นทางการยึดครอง <strong>SOM</strong> ได้ชัดเจนที่สุด
+          </div>
+        </div>
+
+        <div class="origin-box stanford">
+          <span class="origin-step step-stanford">2. Stanford University (Lean LaunchPad)</span>
+          <h3>ผสาน Top-Down TAM เข้ากับ Customer Development</h3>
+          <p><strong>Steve Blank</strong> (ผู้บุกเบิกแนวคิด Customer Development) และคณาจารย์ที่ <strong>Stanford University</strong> (รวมถึง Stanford d.school และหลักสูตร Lean LaunchPad) ได้ยกระดับ TAM/SAM/SOM จากตัวเลขบนสไลด์ Pitch Deck ให้เป็นกระบวนการทดสอบสมมติฐานนอกห้องเรียน (<em>"Get Out of the Building"</em>) เพื่อพิสูจน์ว่าลูกค้ามีปัญหา (Pain Point) ที่รุนแรงพอจะยอมเปลี่ยนพฤติกรรมจริงหรือไม่</p>
+          <div class="origin-takeaway">
+            <strong>บทเรียนสำหรับ Gen AI เกษตร:</strong> อย่าเริ่มจากเทคโนโลยี LLM แต่ให้เริ่มจากการลงแปลงเกษตรเพื่อดูว่าเกษตรกรยอมใช้และจ่ายเงินแก้ปัญหาใดจริง
+          </div>
+        </div>
+
+        <div class="origin-box berkeley">
+          <span class="origin-step step-berkeley">3. UC Berkeley (Haas &amp; SkyDeck)</span>
+          <h3>บังคับคำนวณ SOM แบบ Bottom-Up จาก Early Evangelists</h3>
+          <p>ที่ <strong>UC Berkeley (Haas School of Business)</strong> และศูนย์บ่มเพาะ <strong>Berkeley SkyDeck</strong> รวมถึงโครงการ NSF I-Corps กำหนดกฎเหล็กให้ผู้ก่อตั้งต้องคำนวณ <strong>SOM แบบ Bottom-Up</strong> เสมอ โดยห้ามเดาเป็นเปอร์เซ็นต์ลอย ๆ แต่ต้องคูณจาก <em>จำนวนลูกค้ากลุ่มแรกที่ติดต่อได้จริง (Early Evangelists) × ช่องทางเข้าถึง × ราคาที่จ่ายจริง</em></p>
+          <div class="origin-takeaway">
+            <strong>สูตรแบบ Berkeley:</strong> <code>SOM = จำนวนกลุ่มเกษตรกรเป้าหมายที่เข้าถึงได้จริง × อัตราการใช้งานจริง × มูลค่าต่อราย</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: INTERACTIVE TAM SAM SOM VISUALIZATION -->
+    <div class="card">
+      <div class="section-header">
+        <h2>2. แผนภาพขนาดตลาด TAM – SAM – SOM ของ Gen AI ในภาคการเกษตรไทย</h2>
+        <span class="section-tag">ฐานข้อมูล สสช. &amp; สศก. (เกษตรกร 8.0 ล้านครัวเรือน / 10.9 ล้านคน)</span>
+      </div>
+
+      <div class="visual-layout">
+        <!-- SVG Concentric Diagram -->
+        <div class="svg-container">
+          <svg id="tamSamSomSvg" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- Tier Breakdown Cards -->
+        <div class="tier-stack">
+          <div class="tier-card tam active" data-tier="tam">
+            <div class="tier-top">
+              <span class="tier-badge">TAM • Total Addressable Market</span>
+              <span class="tier-method">Top-Down (Stanford / VC Vision)</span>
+            </div>
+            <div class="tier-metrics">
+              <div class="metric-item">
+                <span>กลุ่มเป้าหมายทั้งหมด</span>
+                <strong id="tamUsersText">8.00 ล้านครัวเรือน</strong>
+              </div>
+              <div class="metric-item">
+                <span>มูลค่าตลาดรวมต่อปี</span>
+                <strong id="tamValueText" style="color: var(--tam-color);">9,600 ล้านบาท/ปี</strong>
+              </div>
+            </div>
+            <p class="tier-desc">
+              <strong>ตลาดรวมทั้งหมดในอุดมคติ:</strong> ครัวเรือนเกษตรไทยทั้งประเทศ (ครอบคลุมแรงงานเกษตร 10.9 ล้านคน หรือ 27.5% ของแรงงานไทย) หากทุกครัวเรือนนำ Gen AI มาใช้ช่วยวางแผนเพาะปลูก จัดการต้นทุน และพยากรณ์ผลผลิต
+            </p>
+          </div>
+
+          <div class="tier-card sam" data-tier="sam">
+            <div class="tier-top">
+              <span class="tier-badge">SAM • Serviceable Available Market</span>
+              <span class="tier-method">Infrastructure &amp; Digital Readiness</span>
+            </div>
+            <div class="tier-metrics">
+              <div class="metric-item">
+                <span>กลุ่มที่มีความพร้อมดิจิทัล (<span id="samPctBadge">35%</span>)</span>
+                <strong id="samUsersText">2.80 ล้านครัวเรือน</strong>
+              </div>
+              <div class="metric-item">
+                <span>มูลค่าตลาดที่ให้บริการได้</span>
+                <strong id="samValueText" style="color: var(--sam-color);">3,360 ล้านบาท/ปี</strong>
+              </div>
+            </div>
+            <p class="tier-desc">
+              <strong>ตลาดที่เข้าถึงได้ตามโครงสร้างพื้นฐาน:</strong> เกษตรกรที่มีสมาร์ทโฟนและอินเทอร์เน็ต 4G/5G ใช้งาน LINE/แอปพลิเคชันได้ และปลูกพืชเศรษฐกิจหลักที่ต้องบริหารต้นทุนซับซ้อน (ข้าว ไม้ผล ยางพารา มันสำปะหลัง ปาล์มน้ำมัน)
+            </p>
+          </div>
+
+          <div class="tier-card som" data-tier="som">
+            <div class="tier-top">
+              <span class="tier-badge">SOM • Serviceable Obtainable Market</span>
+              <span class="tier-method">Bottom-Up (UC Berkeley Rule)</span>
+            </div>
+            <div class="tier-metrics">
+              <div class="metric-item">
+                <span>เป้าหมายยึดครอง 1–3 ปีแรก (<span id="somPctBadge">10%</span> SAM)</span>
+                <strong id="somUsersText">280,000 ครัวเรือน</strong>
+              </div>
+              <div class="metric-item">
+                <span>รายได้/มูลค่าตลาดเป้าหมาย</span>
+                <strong id="somValueText" style="color: var(--som-color);">336 ล้านบาท/ปี</strong>
+              </div>
+            </div>
+            <p class="tier-desc">
+              <strong>ตลาดที่ยึดครองได้จริงในระยะแรก (Early Evangelists):</strong> กลุ่มเกษตรแปลงใหญ่, Young Smart Farmer, ผู้ปลูกไม้ผลมูลค่าสูง (ทุเรียน/มังคุด) และสมาชิกสหกรณ์/เครือข่ายที่เข้าถึงได้ทันทีผ่านพันธมิตรที่มีอยู่
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Bottom-Up Parameter Simulator -->
+      <div class="simulator-panel">
+        <div class="sim-title">
+          <h3>จำลองสมมติฐานแบบ Bottom-Up (UC Berkeley Lean LaunchPad Simulator)</h3>
+          <button class="sim-reset" id="resetSimBtn">รีเซ็ตค่ามาตรฐาน</button>
+        </div>
+        <div class="sliders-grid">
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>ค่าบริการ / มูลค่าต่อครัวเรือน (ARPU)</span>
+              <span class="slider-val" id="arpuDisplay">1,200 บาท/ปี (100 บ./เดือน)</span>
+            </div>
+            <input type="range" id="arpuSlider" min="300" max="3600" step="100" value="1200" />
+            <div class="slider-hint">ครอบคลุมทั้งรูปแบบ Freemium + B2B2C (ธนาคาร/บริษัทปุ๋ย-ยาสนับสนุน)</div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>ความพร้อมดิจิทัล (SAM % ของ TAM)</span>
+              <span class="slider-val" id="samSliderDisplay">35%</span>
+            </div>
+            <input type="range" id="samSlider" min="15" max="70" step="5" value="35" />
+            <div class="slider-hint">สัดส่วนครัวเรือนเกษตรที่เข้าถึงสมาร์ทโฟนและบริการดิจิทัลได้จริง</div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>อัตราการเจาะตลาด 1–3 ปี (SOM % ของ SAM)</span>
+              <span class="slider-val" id="somSliderDisplay">10%</span>
+            </div>
+            <input type="range" id="somSlider" min="2" max="30" step="1" value="10" />
+            <div class="slider-hint">สัดส่วน Early Adopters ที่สามารถปิดการขาย/ส่งมอบบริการได้จริง</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: GEN AI USE CASES & GO-TO-MARKET STRATEGY BY TIER -->
+    <div class="card">
+      <div class="section-header">
+        <h2>3. กลยุทธ์การนำ Gen AI ไปใช้จริงในแต่ละระดับตลาด (Go-to-Market Roadmap)</h2>
+        <span class="section-tag">ประยุกต์จากบริบทจริงของเกษตรกรไทย</span>
+      </div>
+
+      <div class="matrix-grid">
+        <div class="matrix-card" style="border-top: 4px solid var(--som-color);">
+          <h3><span style="color: var(--som-color);">●</span> ระยะที่ 1: เจาะกลุ่ม SOM (280,000 ครัวเรือน)</h3>
+          <ul class="matrix-list">
+            <li><strong>กลุ่มเป้าหมาย (Early Evangelists):</strong> เกษตรกรไม้ผลมูลค่าสูง (ทุเรียน มังคุด) เกษตรแปลงใหญ่ และ Young Smart Farmer ที่มีต้นทุนต่อไร่สูงและต้องการลดความเสี่ยง</li>
+            <li><strong>Gen AI Use Case:</strong> ผู้ช่วยวินิจฉัยโรคพืชและแมลงจากภาพถ่าย (Multimodal AI), คำนวณสูตรปุ๋ย-ยาตามระยะเติบโต และแจ้งเตือนสภาพอากาศระดับแปลง</li>
+            <li><strong>ช่องทางเข้าถึง (Channel):</strong> ฝังตัวใน LINE Official Account ของสหกรณ์การเกษตร ธนาคารเพื่อการเกษตร (ธ.ก.ส.) และเครือข่ายร้านค้าปัจจัยการผลิตในพื้นที่</li>
+          </ul>
+        </div>
+
+        <div class="matrix-card" style="border-top: 4px solid var(--sam-color);">
+          <h3><span style="color: var(--sam-color);">●</span> ระยะที่ 2: ขยายสู่ SAM (2.80 ล้านครัวเรือน)</h3>
+          <ul class="matrix-list">
+            <li><strong>กลุ่มเป้าหมาย:</strong> เกษตรกรผู้ปลูกพืชเศรษฐกิจหลัก (ข้าว มันสำปะหลัง อ้อย ยางพารา ปาล์มน้ำมัน) ที่ใช้สมาร์ทโฟนและต้องการเพิ่มอัตรากำไรสุทธิ</li>
+            <li><strong>Gen AI Use Case:</strong> ผู้ช่วยวางแผนรอบการเพาะปลูกเทียบราคาตลาดล่วงหน้า (Price &amp; Demand Copilot), บันทึกบัญชีต้นทุนฟาร์มด้วยเสียงภาษาถิ่น (Voice-to-Ledger)</li>
+            <li><strong>โมเดลรายได้ (B2B2C):</strong> เกษตรกรใช้งานพื้นฐานฟรี (Freemium) โดยสร้างรายได้จากสถาบันการเงิน (ใช้ข้อมูลทำ Credit Scoring) และบริษัทรับซื้อผลผลิต/โรงงานแปรรูป</li>
+          </ul>
+        </div>
+
+        <div class="matrix-card" style="border-top: 4px solid var(--tam-color);">
+          <h3><span style="color: var(--tam-color);">●</span> ระยะที่ 3: วิสัยทัศน์ระดับ TAM (8.00 ล้านครัวเรือน)</h3>
+          <ul class="matrix-list">
+            <li><strong>กลุ่มเป้าหมาย:</strong> ครัวเรือนเกษตรไทยทั้งประเทศ รวมถึงเกษตรกรสูงอายุและรายย่อยที่ยังไม่คุ้นเคยกับการพิมพ์หรือใช้แอปซับซ้อน</li>
+            <li><strong>Gen AI Use Case:</strong> ระบบสั่งการด้วยเสียงภาษาถิ่นเต็มรูปแบบ (Thai &amp; Local Dialect Voice AI) เชื่อมโยงระบบเตือนภัยพิบัติภาครัฐ ประกันภัยพืชผล และตลาดรับซื้ออัตโนมัติ</li>
+            <li><strong>ผลลัพธ์เชิงโครงสร้าง:</strong> ยกระดับผลิตภาพภาคเกษตรไทย (ซึ่งปัจจุบันใช้แรงงาน 27.5% แต่สร้าง GDP 8.8%) ให้ก้าวสู่เกษตรแม่นยำมูลค่าสูง</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-banner">
+        <strong>ข้อคิดสำคัญแบบ Silicon Valley สำหรับ AgriTech ไทย:</strong> เนื่องจากเกษตรกรรายย่อยไทยมีรายได้เฉลี่ยจากภาคเกษตรเพียง ~9,860 บาท/เดือน การเก็บค่าสมาชิก (B2C Subscription) โดยตรงตั้งแต่ต้นมีแรงเสียดทานสูง สตาร์ทอัพจึงควรออกแบบ <strong>SOM</strong> ด้วยโมเดล <strong>B2B2C</strong> — ให้เกษตรกรใช้งาน Gen AI ผ่าน LINE ด้วยเสียงและภาพถ่ายได้ฟรี หรือราคาประหยัด แล้วให้ <em>ธนาคาร สหกรณ์ ผู้ส่งออก หรือบริษัทปัจจัยการผลิต</em> เป็นผู้ร่วมจ่ายเพื่อแลกกับการลดความเสี่ยงหนี้เสียและได้ผลผลิตที่มีคุณภาพตามมาตรฐาน
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const TOTAL_FARM_HOUSEHOLDS_MILLION = 8.0; // 8.0 ล้านครัวเรือนเกษตร (ครอบคลุมแรงงาน 10.9 ล้านคน)
+
+    let state = {
+      arpu: 1200,      // บาท/ครัวเรือน/ปี
+      samPct: 35,      // % ของ TAM
+      somPct: 10,      // % ของ SAM
+      activeTier: "tam"
+    };
+
+    const svg = document.getElementById("tamSamSomSvg");
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    function calculateMetrics() {
+      const tamHouseholds = TOTAL_FARM_HOUSEHOLDS_MILLION; // ล้านครัวเรือน
+      const samHouseholds = tamHouseholds * (state.samPct / 100);
+      const somHouseholds = samHouseholds * (state.somPct / 100);
+
+      // มูลค่า (ล้านบาท/ปี) = ล้านครัวเรือน * บาท/ปี
+      const tamValueMillion = tamHouseholds * state.arpu;
+      const samValueMillion = samHouseholds * state.arpu;
+      const somValueMillion = somHouseholds * state.arpu;
+
+      return {
+        tamHouseholds,
+        samHouseholds,
+        somHouseholds,
+        tamValueMillion,
+        samValueMillion,
+        somValueMillion
+      };
+    }
+
+    function renderDiagram() {
+      const m = calculateMetrics();
+      svg.innerHTML = "";
+
+      const width = 640;
+      const height = 560;
+      const cx = 320;
+
+      // Subtle background grid
+      svg.appendChild(createSvgEl("rect", {
+        x: 0, y: 0, width, height, fill: "#ffffff", rx: 12
+      }));
+
+      // Concentric bottom-aligned circles (Classic Silicon Valley TAM-SAM-SOM nested diagram)
+      const bottomY = 515;
+
+      const tamR = 235;
+      const tamCy = bottomY - tamR; // 280
+
+      const samR = 162;
+      const samCy = bottomY - samR; // 353
+
+      const somR = 94;
+      const somCy = bottomY - somR; // 421
+
+      // Defs for soft shadows
+      const defs = createSvgEl("defs");
+      defs.innerHTML = `
+        <radialGradient id="tamGrad" cx="50%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#f0fdfa"/>
+          <stop offset="100%" stop-color="#ccfbf1"/>
+        </radialGradient>
+        <radialGradient id="samGrad" cx="50%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#f0fdf4"/>
+          <stop offset="100%" stop-color="#bbf7d0"/>
+        </radialGradient>
+        <radialGradient id="somGrad" cx="50%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#fffbeb"/>
+          <stop offset="100%" stop-color="#fde68a"/>
+        </radialGradient>
+      `;
+      svg.appendChild(defs);
+
+      // Top Diagram Title inside SVG (so PNG export is self-contained)
+      const svgHeader = createSvgEl("text", {
+        x: cx, y: 26,
+        "text-anchor": "middle",
+        fill: "#0f172a",
+        "font-size": "15",
+        "font-weight": "700",
+        "font-family": "Prompt, Sarabun, sans-serif"
+      });
+      svgHeader.textContent = "โครงสร้างตลาด Gen AI ภาคการเกษตรไทย (TAM → SAM → SOM)";
+      svg.appendChild(svgHeader);
+
+      // 1. TAM Circle
+      const tamG = createSvgEl("g", { class: "ring-group", "data-tier": "tam" });
+      tamG.appendChild(createSvgEl("circle", {
+        cx, cy: tamCy, r: tamR,
+        fill: "url(#tamGrad)",
+        stroke: "#0f766e",
+        "stroke-width": state.activeTier === "tam" ? 3.5 : 2,
+        class: "ring-circle"
+      }));
+
+      const tamTitle = createSvgEl("text", {
+        x: cx, y: tamCy - tamR + 34,
+        "text-anchor": "middle",
+        fill: "#0f766e",
+        "font-size": "18",
+        "font-weight": "700",
+        "font-family": "Prompt, Sarabun, sans-serif"
+      });
+      tamTitle.textContent = "TAM (ตลาดรวมทั้งหมด)";
+      tamG.appendChild(tamTitle);
+
+      const tamStat = createSvgEl("text", {
+        x: cx, y: tamCy - tamR + 57,
+        "text-anchor": "middle",
+        fill: "#115e59",
+        "font-size": "14.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      tamStat.textContent = `${m.tamHouseholds.toFixed(2)} ล้านครัวเรือน  |  ${m.tamValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+      tamG.appendChild(tamStat);
+
+      const tamSub = createSvgEl("text", {
+        x: cx, y: tamCy - tamR + 76,
+        "text-anchor": "middle",
+        fill: "#0f766e",
+        "font-size": "12",
+        "font-family": "Sarabun, sans-serif"
+      });
+      tamSub.textContent = "เกษตรกรไทย 100% (แรงงานภาคเกษตร 10.9 ล้านคนทั่วประเทศ)";
+      tamG.appendChild(tamSub);
+
+      tamG.addEventListener("click", () => selectTier("tam"));
+      svg.appendChild(tamG);
+
+      // 2. SAM Circle
+      const samG = createSvgEl("g", { class: "ring-group", "data-tier": "sam" });
+      samG.appendChild(createSvgEl("circle", {
+        cx, cy: samCy, r: samR,
+        fill: "url(#samGrad)",
+        stroke: "#16a34a",
+        "stroke-width": state.activeTier === "sam" ? 3.5 : 2,
+        class: "ring-circle"
+      }));
+
+      const samTitle = createSvgEl("text", {
+        x: cx, y: samCy - samR + 34,
+        "text-anchor": "middle",
+        fill: "#15803d",
+        "font-size": "17",
+        "font-weight": "700",
+        "font-family": "Prompt, Sarabun, sans-serif"
+      });
+      samTitle.textContent = `SAM (${state.samPct}% ของ TAM)`;
+      samG.appendChild(samTitle);
+
+      const samStat = createSvgEl("text", {
+        x: cx, y: samCy - samR + 56,
+        "text-anchor": "middle",
+        fill: "#166534",
+        "font-size": "14",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      samStat.textContent = `${m.samHouseholds.toFixed(2)} ล้านครัวเรือน  |  ${m.samValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+      samG.appendChild(samStat);
+
+      const samSub = createSvgEl("text", {
+        x: cx, y: samCy - samR + 75,
+        "text-anchor": "middle",
+        fill: "#15803d",
+        "font-size": "11.8",
+        "font-family": "Sarabun, sans-serif"
+      });
+      samSub.textContent = "กลุ่มที่มีสมาร์ทโฟน + 4G/5G + ปลูกพืชเศรษฐกิจหลัก";
+      samG.appendChild(samSub);
+
+      samG.addEventListener("click", () => selectTier("sam"));
+      svg.appendChild(samG);
+
+      // 3. SOM Circle
+      const somG = createSvgEl("g", { class: "ring-group", "data-tier": "som" });
+      somG.appendChild(createSvgEl("circle", {
+        cx, cy: somCy, r: somR,
+        fill: "url(#somGrad)",
+        stroke: "#d97706",
+        "stroke-width": state.activeTier === "som" ? 3.5 : 2.2,
+        class: "ring-circle"
+      }));
+
+      const somTitle = createSvgEl("text", {
+        x: cx, y: somCy - 24,
+        "text-anchor": "middle",
+        fill: "#b45309",
+        "font-size": "16.5",
+        "font-weight": "700",
+        "font-family": "Prompt, Sarabun, sans-serif"
+      });
+      somTitle.textContent = `SOM (${state.somPct}% SAM)`;
+      somG.appendChild(somTitle);
+
+      const somUsers = createSvgEl("text", {
+        x: cx, y: somCy - 2,
+        "text-anchor": "middle",
+        fill: "#78350f",
+        "font-size": "13.5",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      somUsers.textContent = `${Math.round(m.somHouseholds * 1000000).toLocaleString("th-TH")} ครัวเรือน`;
+      somG.appendChild(somUsers);
+
+      const somVal = createSvgEl("text", {
+        x: cx, y: somCy + 19,
+        "text-anchor": "middle",
+        fill: "#92400e",
+        "font-size": "14",
+        "font-weight": "700",
+        "font-family": "Sarabun, sans-serif"
+      });
+      somVal.textContent = `${m.somValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+      somG.appendChild(somVal);
+
+      const somSub = createSvgEl("text", {
+        x: cx, y: somCy + 38,
+        "text-anchor": "middle",
+        fill: "#b45309",
+        "font-size": "11",
+        "font-weight": "600",
+        "font-family": "Sarabun, sans-serif"
+      });
+      somSub.textContent = "Early Adopters (1–3 ปีแรก)";
+      somG.appendChild(somSub);
+
+      somG.addEventListener("click", () => selectTier("som"));
+      svg.appendChild(somG);
+
+      // Footer note inside SVG
+      const footerNote = createSvgEl("text", {
+        x: cx, y: 544,
+        "text-anchor": "middle",
+        fill: "#64748b",
+        "font-size": "11.5",
+        "font-family": "Sarabun, sans-serif"
+      });
+      footerNote.textContent = `สมมติฐาน ARPU เฉลี่ย = ${state.arpu.toLocaleString("th-TH")} บาท/ครัวเรือน/ปี (${Math.round(state.arpu / 12).toLocaleString("th-TH")} บาท/เดือน) • คลิกที่วงกลมเพื่อดูรายละเอียด`;
+      svg.appendChild(footerNote);
+    }
+
+    function updateCardsAndInputs() {
+      const m = calculateMetrics();
+
+      document.getElementById("tamUsersText").textContent = `${m.tamHouseholds.toFixed(2)} ล้านครัวเรือน`;
+      document.getElementById("tamValueText").textContent = `${m.tamValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+
+      document.getElementById("samPctBadge").textContent = `${state.samPct}%`;
+      document.getElementById("samUsersText").textContent = `${m.samHouseholds.toFixed(2)} ล้านครัวเรือน`;
+      document.getElementById("samValueText").textContent = `${m.samValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+
+      document.getElementById("somPctBadge").textContent = `${state.somPct}%`;
+      document.getElementById("somUsersText").textContent = `${Math.round(m.somHouseholds * 1000000).toLocaleString("th-TH")} ครัวเรือน`;
+      document.getElementById("somValueText").textContent = `${m.somValueMillion.toLocaleString("th-TH", { maximumFractionDigits: 0 })} ล้านบาท/ปี`;
+
+      document.getElementById("arpuDisplay").textContent = `${state.arpu.toLocaleString("th-TH")} บาท/ปี (${Math.round(state.arpu / 12).toLocaleString("th-TH")} บ./เดือน)`;
+      document.getElementById("samSliderDisplay").textContent = `${state.samPct}%`;
+      document.getElementById("somSliderDisplay").textContent = `${state.somPct}%`;
+
+      document.querySelectorAll(".tier-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.tier === state.activeTier);
+      });
+    }
+
+    function selectTier(tier) {
+      state.activeTier = tier;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderDiagram();
+      updateCardsAndInputs();
+    }
+
+    // Card click listeners
+    document.querySelectorAll(".tier-card").forEach(card => {
+      card.addEventListener("click", () => selectTier(card.dataset.tier));
+    });
+
+    // Slider listeners
+    document.getElementById("arpuSlider").addEventListener("input", e => {
+      state.arpu = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("samSlider").addEventListener("input", e => {
+      state.samPct = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("somSlider").addEventListener("input", e => {
+      state.somPct = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("resetSimBtn").addEventListener("click", () => {
+      state = { arpu: 1200, samPct: 35, somPct: 10, activeTier: state.activeTier };
+      document.getElementById("arpuSlider").value = 1200;
+      document.getElementById("samSlider").value = 35;
+      document.getElementById("somSlider").value = 10;
+      renderAll();
+    });
+
+    // Export SVG diagram as PNG
+    document.getElementById("exportPngBtn").addEventListener("click", () => {
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const canvas = document.createElement("canvas");
+      canvas.width = 640 * 2;
+      canvas.height = 560 * 2;
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = () => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = "genai-agriculture-tam-sam-som.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.src = url;
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

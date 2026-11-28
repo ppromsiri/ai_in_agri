@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTCC MBA — AI & Agriculture | สารบัญการนำเสนอ (1–7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0F172A;
+      --bg-secondary: #1E293B;
+      --bg-tertiary: #334155;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #10B981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-sky: #38BDF8;
+      --sidebar-width: 300px;
+      --topbar-height: 58px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Noto Sans Thai', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+      z-index: 30;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(var(--sidebar-width) * -1);
+    }
+
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .sidebar-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .toc-list::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: 999px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .toc-item:hover {
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .toc-item.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.08));
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--text-primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .toc-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .toc-item.active .toc-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06281E;
+    }
+
+    .toc-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .toc-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .type-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .type-pill.html { color: #38BDF8; border-color: rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.08); }
+    .type-pill.jpg  { color: #FBBF24; border-color: rgba(251, 191, 36, 0.25); background: rgba(251, 191, 36, 0.08); }
+    .type-pill.pptx { color: #FB7185; border-color: rgba(251, 113, 133, 0.25); background: rgba(251, 113, 133, 0.08); }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-family: 'Prompt', monospace;
+      font-size: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #0B1120;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      min-height: var(--topbar-height);
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-tertiary);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      color: #06281E;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .icon-btn.primary:hover:not(:disabled) {
+      background: #34D399;
+      border-color: #34D399;
+    }
+
+    .current-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .current-title {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Viewport */
+    .viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .iframe-view {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    .image-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: auto;
+      background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+    }
+
+    .image-view img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Slide Deck Viewer (for PPTX) */
+    .deck-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #0B1120;
+    }
+
+    .deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deck-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-color);
+      background: #000;
+    }
+
+    .deck-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text-primary);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .deck-nav-arrow:hover:not(:disabled) {
+      background: var(--accent);
+      color: #06281E;
+      border-color: var(--accent);
+    }
+
+    .deck-nav-arrow:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    .deck-nav-arrow.prev { left: 18px; }
+    .deck-nav-arrow.next { right: 18px; }
+
+    .deck-controls {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .deck-thumbs {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .deck-thumbs::-webkit-scrollbar {
+      height: 5px;
+    }
+    .deck-thumbs::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: 999px;
+    }
+
+    .thumb-btn {
+      flex-shrink: 0;
+      position: relative;
+      width: 72px;
+      height: 42px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.15s ease;
+      background: var(--bg-secondary);
+      padding: 0;
+    }
+
+    .thumb-btn:hover {
+      opacity: 0.9;
+    }
+
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-num {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #F8FAFC;
+      font-size: 9px;
+      font-family: 'Prompt', sans-serif;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .deck-counter {
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive mobile drawer */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.6);
+      }
+      .current-title {
+        display: none;
+      }
+      .btn-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" id="sidebar" aria-label="สารบัญการนำเสนอ">
+      <div class="sidebar-header">
+        <div class="brand-badge">UTCC MBA • AI &amp; Agriculture</div>
+        <h1 class="sidebar-title">สารบัญการนำเสนอ</h1>
+        <p class="sidebar-subtitle">เรียงลำดับเนื้อหา 1 ถึง 7</p>
+      </div>
+
+      <nav class="toc-list" id="tocList"></nav>
+
+      <div class="sidebar-footer">
+        <div><span class="kbd">←</span> <span class="kbd">→</span> เลื่อนสไลด์ / หัวข้อ</div>
+        <div><span class="kbd">S</span> ซ่อน-แสดงสารบัญ • <span class="kbd">F</span> เต็มจอ</div>
+      </div>
+    </aside>
+
+    <!-- Main Viewer -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggleSidebarBtn" title="ซ่อน/แสดงสารบัญ (S)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span class="btn-label">สารบัญ</span>
+          </button>
+
+          <div class="current-info">
+            <span class="step-badge" id="stepBadge">1 / 7</span>
+            <span class="current-title" id="currentTitle"></span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="icon-btn hidden" id="downloadPptxBtn" download>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label">ดาวน์โหลด .pptx</span>
+          </a>
+
+          <a class="icon-btn" id="openNewTabBtn" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span class="btn-label">เปิดแท็บใหม่</span>
+          </a>
+
+          <button class="icon-btn" id="fullscreenBtn" title="เต็มจอ (F)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span class="btn-label">เต็มจอ</span>
+          </button>
+
+          <button class="icon-btn" id="prevTopicBtn" title="หัวข้อก่อนหน้า">
+            ← <span class="btn-label">ก่อนหน้า</span>
+          </button>
+          <button class="icon-btn primary" id="nextTopicBtn" title="หัวข้อถัดไป">
+            <span class="btn-label">ถัดไป</span> →
+          </button>
+        </div>
+      </header>
+
+      <section class="viewport" id="viewport">
+        <!-- HTML Viewer -->
+        <iframe id="iframeViewer" class="iframe-view hidden" title="เนื้อหานำเสนอ"></iframe>
+
+        <!-- Image Viewer -->
+        <div id="imageViewer" class="image-view hidden">
+          <img id="imageTarget" src="" alt="" />
+        </div>
+
+        <!-- PPTX Slide Deck Viewer -->
+        <div id="deckViewer" class="deck-view hidden">
+          <div class="deck-stage">
+            <button class="deck-nav-arrow prev" id="prevSlideBtn" title="สไลด์ก่อนหน้า">‹</button>
+            <img id="deckSlideImg" src="" alt="Slide" />
+            <button class="deck-nav-arrow next" id="nextSlideBtn" title="สไลด์ถัดไป">›</button>
+          </div>
+          <div class="deck-controls">
+            <div class="deck-thumbs" id="deckThumbs"></div>
+            <div class="deck-counter" id="deckCounter">สไลด์ 1 / 1</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        type: 'jpg',
+        badge: 'JPG',
+        title: 'Invitation — เปิดงานและบทนำ',
+        file: '1_invitation.jpg'
+      },
+      {
+        id: 2,
+        type: 'html',
+        badge: 'HTML',
+        title: 'จากยุคสร้างถนน สู่ยุคความเร็วแสง: Internet vs Generative AI Adoption',
+        file: '2_internet_vs_generative_ai_adoption_infographic.html'
+      },
+      {
+        id: 3,
+        type: 'html',
+        badge: 'HTML',
+        title: 'สมดุลแห่งความสำเร็จ: AI Adoption vs. AI Governance',
+        file: '3_ai_adoption_vs_ai_governance.html'
+      },
+      {
+        id: 4,
+        type: 'html',
+        badge: 'HTML',
+        title: 'TAM – SAM – SOM: การนำ Generative AI ไปใช้ในภาคการเกษตรไทย',
+        file: '4_genai_agriculture_tam_sam_som.html'
+      },
+      {
+        id: 5,
+        type: 'html',
+        badge: 'HTML',
+        title: 'สัดส่วนประชากร รายได้เฉลี่ย ต่อ GDP และโครงสร้างอายุเกษตรกรไทย',
+        file: '5_thailand_occupation_income_chart-v2.html'
+      },
+      {
+        id: 6,
+        type: 'pptx',
+        badge: 'PPTX • 11 สไลด์',
+        title: '10 AI Agents พลิกโฉมเกษตรกรรมไทย',
+        file: '6_10_AI_Agents_พลิกโฉมเกษตรกรรมไทย.pptx',
+        pdf: 'slides/6/presentation.pdf',
+        slides: Array.from({ length: 11 }, (_, i) => `slides/6/slide-${String(i + 1).padStart(2, '0')}.png`)
+      },
+      {
+        id: 7,
+        type: 'pptx',
+        badge: 'PPTX • 15 สไลด์',
+        title: 'Generative AI in Agriculture',
+        file: '7_Generative_AI_in_Agriculture.pptx',
+        pdf: 'slides/7/presentation.pdf',
+        slides: Array.from({ length: 15 }, (_, i) => `slides/7/slide-${String(i + 1).padStart(2, '0')}.png`)
+      }
+    ];
+
+    let currentIndex = 0;
+    let currentSlideIndex = 0;
+
+    const sidebar = document.getElementById('sidebar');
+    const tocList = document.getElementById('tocList');
+    const stepBadge = document.getElementById('stepBadge');
+    const currentTitle = document.getElementById('currentTitle');
+    const downloadPptxBtn = document.getElementById('downloadPptxBtn');
+    const openNewTabBtn = document.getElementById('openNewTabBtn');
+    const prevTopicBtn = document.getElementById('prevTopicBtn');
+    const nextTopicBtn = document.getElementById('nextTopicBtn');
+    const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    const iframeViewer = document.getElementById('iframeViewer');
+    const imageViewer = document.getElementById('imageViewer');
+    const imageTarget = document.getElementById('imageTarget');
+    const deckViewer = document.getElementById('deckViewer');
+    const deckSlideImg = document.getElementById('deckSlideImg');
+    const deckThumbs = document.getElementById('deckThumbs');
+    const deckCounter = document.getElementById('deckCounter');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+    function renderToc() {
+      tocList.innerHTML = '';
+      ITEMS.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `toc-item${idx === currentIndex ? ' active' : ''}`;
+        btn.onclick = () => selectItem(idx, 0);
+        btn.innerHTML = `
+          <span class="toc-num">${String(item.id).padStart(2, '0')}</span>
+          <div class="toc-content">
+            <div class="toc-title">${item.title}</div>
+            <div class="toc-meta">
+              <span class="type-pill ${item.type}">${item.badge}</span>
+            </div>
+          </div>
+        `;
+        tocList.appendChild(btn);
+      });
+    }
+
+    function updateHash() {
+      const item = ITEMS[currentIndex];
+      const hash = item.type === 'pptx' ? `#${item.id}-${currentSlideIndex + 1}` : `#${item.id}`;
+      history.replaceState(null, '', hash);
+    }
+
+    function renderSlide() {
+      const item = ITEMS[currentIndex];
+      if (item.type !== 'pptx') return;
+      const total = item.slides.length;
+      currentSlideIndex = Math.max(0, Math.min(currentSlideIndex, total - 1));
+
+      deckSlideImg.src = item.slides[currentSlideIndex];
+      deckSlideImg.alt = `${item.title} - สไลด์ ${currentSlideIndex + 1}`;
+      deckCounter.textContent = `สไลด์ ${currentSlideIndex + 1} / ${total}`;
+
+      prevSlideBtn.disabled = currentSlideIndex === 0;
+      nextSlideBtn.disabled = currentSlideIndex === total - 1;
+
+      const thumbBtns = deckThumbs.querySelectorAll('.thumb-btn');
+      thumbBtns.forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentSlideIndex);
+        if (idx === currentSlideIndex) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      updateHash();
+    }
+
+    function renderDeckThumbs(item) {
+      deckThumbs.innerHTML = '';
+      item.slides.forEach((src, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `thumb-btn${idx === currentSlideIndex ? ' active' : ''}`;
+        btn.title = `สไลด์ ${idx + 1}`;
+        btn.onclick = () => {
+          currentSlideIndex = idx;
+          renderSlide();
+        };
+        btn.innerHTML = `<img src="${src}" alt="Slide ${idx + 1}" loading="lazy" /><span class="thumb-num">${idx + 1}</span>`;
+        deckThumbs.appendChild(btn);
+      });
+    }
+
+    function selectItem(idx, slideIdx = 0) {
+      currentIndex = Math.max(0, Math.min(idx, ITEMS.length - 1));
+      currentSlideIndex = slideIdx;
+      const item = ITEMS[currentIndex];
+
+      // Update header
+      stepBadge.textContent = `${item.id} / ${ITEMS.length}`;
+      currentTitle.textContent = item.title;
+      prevTopicBtn.disabled = currentIndex === 0;
+      nextTopicBtn.disabled = currentIndex === ITEMS.length - 1;
+
+      // Update TOC active state
+      tocList.querySelectorAll('.toc-item').forEach((el, i) => {
+        el.classList.toggle('active', i === currentIndex);
+      });
+
+      // Hide all viewers
+      iframeViewer.classList.add('hidden');
+      imageViewer.classList.add('hidden');
+      deckViewer.classList.add('hidden');
+      downloadPptxBtn.classList.add('hidden');
+
+      if (item.type === 'html') {
+        iframeViewer.src = encodeURI(item.file);
+        iframeViewer.classList.remove('hidden');
+        openNewTabBtn.href = encodeURI(item.file);
+      } else if (item.type === 'jpg') {
+        imageTarget.src = encodeURI(item.file);
+        imageTarget.alt = item.title;
+        imageViewer.classList.remove('hidden');
+        openNewTabBtn.href = encodeURI(item.file);
+      } else if (item.type === 'pptx') {
+        downloadPptxBtn.href = encodeURI(item.file);
+        downloadPptxBtn.classList.remove('hidden');
+        openNewTabBtn.href = encodeURI(item.pdf);
+        deckViewer.classList.remove('hidden');
+        renderDeckThumbs(item);
+        renderSlide();
+      }
+
+      if (window.innerWidth <= 900) {
+        sidebar.classList.add('collapsed');
+      }
+
+      updateHash();
+    }
+
+    function parseHash() {
+      const h = window.location.hash.replace('#', '');
+      if (!h) return { itemIdx: 0, slideIdx: 0 };
+      const [idStr, slideStr] = h.split('-');
+      const id = parseInt(idStr, 10);
+      const itemIdx = ITEMS.findIndex(i => i.id === id);
+      const slideIdx = slideStr ? Math.max(0, parseInt(slideStr, 10) - 1) : 0;
+      return { itemIdx: itemIdx >= 0 ? itemIdx : 0, slideIdx };
+    }
+
+    // Event listeners
+    prevTopicBtn.onclick = () => selectItem(currentIndex - 1, 0);
+    nextTopicBtn.onclick = () => selectItem(currentIndex + 1, 0);
+
+    prevSlideBtn.onclick = () => {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      }
+    };
+    nextSlideBtn.onclick = () => {
+      const item = ITEMS[currentIndex];
+      if (item.type === 'pptx' && currentSlideIndex < item.slides.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      }
+    };
+
+    toggleSidebarBtn.onclick = () => sidebar.classList.toggle('collapsed');
+
+    fullscreenBtn.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const item = ITEMS[currentIndex];
+
+      if (e.key === 'ArrowRight') {
+        if (item.type === 'pptx' && currentSlideIndex < item.slides.length - 1) {
+          currentSlideIndex++;
+          renderSlide();
+        } else if (currentIndex < ITEMS.length - 1) {
+          selectItem(currentIndex + 1, 0);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (item.type === 'pptx' && currentSlideIndex > 0) {
+          currentSlideIndex--;
+          renderSlide();
+        } else if (currentIndex > 0) {
+          const prevItem = ITEMS[currentIndex - 1];
+          const targetSlide = prevItem.type === 'pptx' ? prevItem.slides.length - 1 : 0;
+          selectItem(currentIndex - 1, targetSlide);
+        }
+      } else if (e.key.toLowerCase() === 's') {
+        sidebar.classList.toggle('collapsed');
+      } else if (e.key.toLowerCase() === 'f') {
+        fullscreenBtn.click();
+      }
+    });
+
+    // Init
+    if (window.innerWidth <= 900) {
+      sidebar.classList.add('collapsed');
+    }
+    renderToc();
+    const initial = parseHash();
+    selectItem(initial.itemIdx, initial.slideIdx);
+  </script>
+</body>
+</html>
